@@ -111,13 +111,25 @@ body::before {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 12px;
   box-sizing: border-box;
 }
 
 @media (min-width: 768px) {
   .container {
     padding: 0 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .container {
+    padding: 0 8px;
   }
 }
 
@@ -887,16 +899,14 @@ body::before {
 }
 
 .fk-store-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  align-items: start;
+  display: block;
+  width: 100%;
 }
 
 @media (min-width: 992px) {
   .fk-store-layout {
-    grid-template-columns: 260px 1fr;
-    gap: 24px;
+    display: block;
+    width: 100%;
   }
 }
 
@@ -1028,11 +1038,26 @@ body::before {
   margin-bottom: 16px;
 }
 
+@media (max-width: 640px) {
+  .fk-products-top-bar {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+}
+
 .fk-breadcrumbs-wrap {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .fk-breadcrumbs-wrap {
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+  }
 }
 
 .fk-breadcrumb {
@@ -1041,6 +1066,16 @@ body::before {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+@media (max-width: 640px) {
+  .fk-breadcrumb {
+    font-size: 0.74rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 65%;
+  }
 }
 
 .fk-breadcrumb a {
@@ -1062,6 +1097,16 @@ body::before {
   color: var(--text-secondary);
   border-left: 1px solid rgba(255, 255, 255, 0.12);
   padding-left: 10px;
+}
+
+@media (max-width: 640px) {
+  .fk-results-count {
+    border-left: none;
+    padding-left: 0;
+    font-size: 0.72rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
 }
 
 /* Flipkart Sort Tabs (Desktop) */
@@ -1387,9 +1432,159 @@ body::before {
   box-shadow: 0 2px 8px rgba(212, 175, 55, 0.4);
 }
 
-@media (max-width: 360px) {
+@media (max-width: 576px) {
+  .fk-product-grid {
+    gap: 10px;
+  }
+  .fk-card-badges {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    gap: 4px;
+  }
+  .fk-badge-assured {
+    font-size: 0.58rem;
+    padding: 2px 5px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    max-width: calc(100% - 28px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+  }
+  .fk-wishlist-btn {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    flex-shrink: 0;
+  }
+  .fk-wishlist-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+  .fk-card-content {
+    padding: 8px 8px 10px;
+  }
+  .fk-card-mulank-tag {
+    font-size: 0.65rem;
+    margin-bottom: 2px;
+  }
+  .fk-card-title {
+    font-size: 0.8rem;
+    line-height: 1.3;
+    min-height: 2.6em;
+    margin-bottom: 4px;
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  .fk-card-rating-row {
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .fk-rating-badge {
+    font-size: 0.68rem;
+    padding: 1px 5px;
+  }
+  .fk-rating-count {
+    font-size: 0.68rem;
+  }
+  .fk-card-price-row {
+    gap: 4px 6px;
+    margin-bottom: 4px;
+  }
+  .fk-price-current {
+    font-size: 1.05rem;
+  }
+  .fk-price-original {
+    font-size: 0.72rem;
+  }
+  .fk-price-discount {
+    font-size: 0.72rem;
+  }
+  .fk-card-perks {
+    font-size: 0.68rem;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    display: block;
+  }
+  .fk-card-perks span {
+    display: inline;
+  }
   .fk-card-actions {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: auto;
+  }
+  .btn-card-buy-now {
+    width: 100%;
+    padding: 8px 4px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    border-radius: 5px;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.25);
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-card-add-cart {
+    width: 100%;
+    padding: 6px 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.05);
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .fk-product-grid {
+    gap: 6px;
+  }
+  .fk-card-badges {
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    gap: 3px;
+  }
+  .fk-badge-assured {
+    font-size: 0.52rem;
+    padding: 1px 4px;
+    max-width: calc(100% - 24px);
+  }
+  .fk-wishlist-btn {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+  }
+  .fk-wishlist-btn svg {
+    width: 11px;
+    height: 11px;
+  }
+  .fk-card-content {
+    padding: 6px 6px 8px;
+  }
+  .fk-price-current {
+    font-size: 0.98rem;
+  }
+  .btn-card-buy-now {
+    font-size: 0.74rem;
+    padding: 6px 2px;
+    min-height: 30px;
+  }
+  .btn-card-add-cart {
+    font-size: 0.68rem;
+    padding: 5px 2px;
+    min-height: 28px;
   }
 }
 
@@ -1676,6 +1871,27 @@ body::before {
   box-shadow: 0 4px 14px rgba(212, 175, 55, 0.45);
 }
 
+@media (max-width: 576px) {
+  .fk-cart-drawer {
+    width: 100%;
+    max-width: 100%;
+    right: -100%;
+  }
+  .fk-cart-drawer-overlay.active .fk-cart-drawer {
+    right: 0;
+  }
+  .fk-cart-header {
+    padding: 12px 14px;
+  }
+  .fk-cart-body {
+    padding: 12px 14px;
+  }
+  .fk-cart-footer {
+    padding: 12px 14px;
+    padding-bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* ==========================================================================
    9. MOBILE BOTTOM NAVIGATION BAR (Flipkart App Classic)
    ========================================================================== */
@@ -1685,13 +1901,18 @@ body::before {
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 56px;
-  background: #110E0B;
-  border-top: 1px solid var(--border-subtle);
-  z-index: 90;
+  height: calc(56px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgba(17, 14, 11, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(212, 175, 55, 0.22);
+  z-index: 100;
   align-items: center;
   justify-content: space-around;
-  padding: 0 6px;
+  padding-left: 6px;
+  padding-right: 6px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.65);
 }
 
 @media (max-width: 767px) {
@@ -2225,6 +2446,70 @@ body::before {
   background: rgba(255, 255, 255, 0.1);
 }
 
+@media (max-width: 576px) {
+  .modal-overlay {
+    padding: 8px 6px;
+  }
+  .order-modal-dialog {
+    max-width: 100%;
+    width: 100%;
+    border-radius: var(--radius-sm);
+    max-height: 94vh;
+    max-height: 94dvh;
+  }
+  .modal-header-banner {
+    padding: 11px 14px;
+    gap: 8px;
+  }
+  .modal-header-title {
+    font-size: 0.88rem;
+    line-height: 1.25;
+    padding-right: 4px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .modal-close-btn {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .modal-body {
+    padding: 12px 10px 18px;
+  }
+  .selected-product-summary-strip {
+    padding: 8px 10px;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .summary-img-wrap img {
+    width: 48px;
+    height: 48px;
+  }
+  .summary-title {
+    font-size: 0.82rem;
+  }
+  .form-input,
+  .form-textarea,
+  .form-select {
+    font-size: 16px !important;
+    padding: 9px 10px;
+  }
+  .payment-details-breakdown-card {
+    padding: 10px 12px;
+  }
+  .btn-whatsapp-submit {
+    padding: 12px;
+    font-size: 0.88rem;
+  }
+}
+
 /* ==========================================================================
    12. GEMSTONE DEEP-DIVE MODAL
    ========================================================================== */
@@ -2283,6 +2568,20 @@ body::before {
   font-size: 0.72rem;
   padding: 2px 8px;
   border-radius: var(--radius-full);
+}
+
+@media (max-width: 576px) {
+  .gem-detail-modal-dialog .gem-modal-img {
+    max-width: 140px;
+    margin: 0 auto;
+  }
+  .gem-modal-grid {
+    gap: 12px;
+  }
+  .gem-modal-bullets {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
 }
 
 /* ==========================================================================

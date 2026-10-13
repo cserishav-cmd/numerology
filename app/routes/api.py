@@ -75,9 +75,9 @@ def resolve_product_details(product_type: Optional[str]) -> tuple[int, int, str]
     """
     Returns (amount_in_paise, amount_in_inr, subject_title) based on product_type:
     - 'check_name' / 'master_package' / 'harmonization': ₹1499
-    - 'dc_matrix' / 'matrix': ₹199
-    - 'chaldean_chart' / 'chart': ₹199
-    - 'matrix_chart': ₹199 (legacy combo)
+    - 'dc_matrix' / 'matrix': ₹19
+    - 'chaldean_chart' / 'chart': ₹19
+    - 'matrix_chart': ₹19 (legacy combo)
     """
     pt = (product_type or "check_name").strip().lower()
     if pt in ("dc_matrix", "matrix"):

@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Sacred Consecrated Gemstone Bracelet — Numerology Fortune Store</title>
+  <meta name="description"
+    content="Order 100% certified, natural earth-mined sacred crystal bracelets energized by Vedic temple pandits. Consecrated with sacred Vedic Pran Pratishtha rituals based on your Mulank.">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:title" content="Sacred Gemstone Bracelet — Numerology Fortune">
+  <meta property="og:description"
+    content="100% Natural Earth-Mined Crystal Bracelets energized by Vedic Pandits. Consecrated for your Mulank at flat ₹1,499.">
+  <meta property="og:type" content="product">
+  <meta property="og:image" content="/shop/NaturalCitrine.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/static/data/logo-nf-mark.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Razorpay Checkout Integration -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/static/css/style.css?v=8.3">
+  <link rel="stylesheet" href="./css/shop.css?v=4.2">
+  <link rel="stylesheet" href="./css/product.css?v=1.0">
+</head>
+
+<body>
+  <div class="site-wrapper">
+
+    <!-- ===================================================================
+         TOP NAVBAR / HEADER (Clean Luxury Layout matching Site)
+         =================================================================== -->
+    <header class="top-navbar" id="topNavbar">
+      <div class="nav-container">
+
+        <!-- Real Brand Logo from static/data -->
+        <a href="/" class="nav-brand" title="Numerology Fortune">
+          <img src="/static/data/logo-transparent.png" alt="Numerology Fortune — Align Your Name, Unlock Your Destiny"
+            class="nav-brand-logo" height="96">
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav class="nav-menu" id="navMenu">
+          <a href="/" class="nav-link">HOME</a>
+          <a href="/#powerSection" class="nav-link">ABOUT US</a>
+          <a href="/#checkNameShowcase" class="nav-link">CHALDEAN SCORE</a>
+          <a href="/#videoSection" class="nav-link">VIDEOS</a>
+          <a href="/shop/" class="nav-link active" style="color: #b88532; font-weight: 700;">✦ SHOP</a>
+        </nav>
+
+        <!-- Right CTA Button & Cart Trigger -->
+        <div class="nav-cta-wrap" style="display: flex; align-items: center; gap: 14px;">
+          <!-- Cart Drawer Icon Button -->
+          <button type="button" class="btn-shop-cart-header" id="btnOpenCart" aria-label="Open Shopping Cart"
+            style="position: relative; background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.4); color: var(--gold-300); width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span class="cart-count-badge" id="headerCartCount"
+              style="position: absolute; top: -4px; right: -4px; background: #E53935; color: #FFF; font-size: 0.7rem; font-weight: 800; min-width: 18px; height: 18px; border-radius: 999px; display: flex; align-items: center; justify-content: center; padding: 0 4px;">0</span>
+          </button>
+
+          <a href="/service" class="btn-nav-cta">
+            <span>CHECK NAME VIBRATION</span>
+            <svg class="btn-arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- Main Viewport Content -->
+    <main class="main-layout" style="background: #070605; min-height: 80vh;">
+
+      <section class="pdp-main-section">
+
+        <!-- Breadcrumb Navigation -->
+        <nav class="pdp-breadcrumb" aria-label="Breadcrumbs">
+          <a href="/">Home</a>
+          <span class="pdp-breadcrumb-sep">›</span>
+          <a href="./index.html">Sacred Gemstone Store</a>
+          <span class="pdp-breadcrumb-sep">›</span>
+          <span class="pdp-breadcrumb-current" id="pdpBreadcrumbCurrent">Sacred Crystal Bracelet</span>
+        </nav>
+
+        <!-- 2-Column E-Commerce Product Showcase -->
+        <div class="pdp-grid">
+
+          <!-- Left Column: Gallery & Trust Signals -->
+          <div class="pdp-gallery-col">
+            <div class="pdp-image-stage">
+              <div class="pdp-stage-badges">
+                <span class="pdp-stage-badge-vedic">⚡ 100% VEDIC CERTIFIED</span>
+                <span class="pdp-stage-badge-mulank" id="pdpStageBadgeMulank">✦ MULANK HARMONY</span>
+              </div>
+              <img id="pdpMainImg" src="./NaturalCitrine.jpg" alt="Sacred Consecrated Crystal Energy Bracelet"
+                class="pdp-main-img" />
+            </div>
+
+            <!-- Thumbnail Carousel Views -->
+            <div class="pdp-thumbs-row">
+              <div class="pdp-thumb-item active" data-src="./NaturalCitrine.jpg" title="Crystal Bead Bracelet View">
+                <img src="./NaturalCitrine.jpg" alt="Bracelet Angle" />
+                <span class="thumb-label">BRACELET</span>
+              </div>
+              <div class="pdp-thumb-item" data-src="./Ametrine.jpg" title="Vedic Consecration Specimen">
+                <img src="./Ametrine.jpg" alt="Vedic Specimen" />
+                <span class="thumb-label">MINERAL</span>
+              </div>
+              <div class="pdp-thumb-item" data-src="./Pyrite.jpg" title="Natural Earth Vein">
+                <img src="./Pyrite.jpg" alt="Earth Vein" />
+                <span class="thumb-label">EARTH</span>
+              </div>
+              <div class="pdp-thumb-item" data-src="./Sunstone.jpg" title="Lab Tested Specimen">
+                <img src="./Sunstone.jpg" alt="Tested Bead" />
+                <span class="thumb-label">LAB TEST</span>
+              </div>
+            </div>
+
+            <!-- Trust Signals Grid -->
+            <div class="pdp-trust-grid">
+              <div class="pdp-trust-item">
+                <span class="pdp-trust-icon">🛡️</span>
+                <div class="pdp-trust-text">
+                  <h5>100% Earth-Mined</h5>
+                  <p>Certified genuine natural crystals with zero chemical dyeing or irradiation.</p>
+                </div>
+              </div>
+              <div class="pdp-trust-item">
+                <span class="pdp-trust-icon">🕉️</span>
+                <div class="pdp-trust-text">
+                  <h5>Pran Pratishtha</h5>
+                  <p>Consecrated through Vedic rituals chanted specifically in the seeker's name.</p>
+                </div>
+              </div>
+              <div class="pdp-trust-item">
+                <span class="pdp-trust-icon">📦</span>
+                <div class="pdp-trust-text">
+                  <h5>Pan-India Delivery</h5>
+                  <p>Free express insured courier delivery across all 19,000+ Indian pincodes.</p>
+                </div>
+              </div>
+              <div class="pdp-trust-item">
+                <span class="pdp-trust-icon">💰</span>
+                <div class="pdp-trust-text">
+                  <h5>Secure Checkout</h5>
+                  <p>Instant UPI/Cards via Razorpay + Cash on Delivery option available.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Product Details & Buying Actions -->
+          <div class="pdp-info-col">
+
+            <!-- Ruling Planet Kicker -->
+            <div class="pdp-header-kicker" id="pdpHeaderKicker">
+              ✦ Ruled by Cosmic Planetary Vibrations
+            </div>
+
+            <!-- Product Title -->
+            <h1 class="pdp-product-title" id="pdpProductTitle">
+              Sacred Crystal Energy Bracelet
+            </h1>
+
+            <!-- Rating, Reviews & SKU Row -->
+            <div class="pdp-rating-sku-row">
+              <span class="pdp-rating-badge" id="pdpRating">4.9 ★</span>
+              <span class="pdp-rating-count" id="pdpReviewCount">(2,180 Verified Ratings & 480+ Reviews)</span>
+              <span class="pdp-assured-badge">⚡ VEDIC ASSURED</span>
+              <span class="pdp-sku-badge" id="pdpSku">ID: GEM-CIT-01</span>
+            </div>
+
+            <!-- Price Lockup Box -->
+            <div class="pdp-price-box">
+              <div class="pdp-price-primary-row">
+                <span class="pdp-price-current">₹1,499</span>
+                <span class="pdp-price-original">₹2,500</span>
+                <span class="pdp-price-discount-pill">40% OFF (Save ₹1,001)</span>
+              </div>
+              <div class="pdp-price-tax-note">
+                ✓ Inclusive of all taxes • Free Insured Pan-India Express Delivery included
+              </div>
+            </div>
+
+            <!-- Vibrational Keywords Tags -->
+            <div class="pdp-keywords-container" id="pdpKeywords">
+              <!-- Rendered via JS -->
+            </div>
+
+            <!-- Short Metaphysical Description -->
+            <p class="pdp-short-description" id="pdpShortDesc">
+              Pure golden solar energy crystal traditionally associated with attracting prosperity, business success, and executive magnetism.
+            </p>
+
+            <!-- Specifications Table -->
+            <div class="pdp-spec-box">
+              <div class="pdp-spec-row">
+                <span class="pdp-spec-label">Bead Quality & Size</span>
+                <span class="pdp-spec-value">8mm Premium Round Beads (Grade AAA)</span>
+              </div>
+              <div class="pdp-spec-row">
+                <span class="pdp-spec-label">Wrist Fit & Cord</span>
+                <span class="pdp-spec-value">High-Tensile Elastic Stretch (Fits 6.5" – 8" Wrists)</span>
+              </div>
+              <div class="pdp-spec-row">
+                <span class="pdp-spec-label">Ruling Planet</span>
+                <span class="pdp-spec-value" id="specPlanet">Sun (Surya) & Jupiter (Guru)</span>
+              </div>
+              <div class="pdp-spec-row">
+                <span class="pdp-spec-label">Chakra Alignment</span>
+                <span class="pdp-spec-value" id="specChakra">Solar Plexus (Manipura)</span>
+              </div>
+              <div class="pdp-spec-row">
+                <span class="pdp-spec-label">Prescribed Mulank</span>
+                <span class="pdp-spec-value" id="specMulank">1, 3, 5, 9 (Universal Harmony)</span>
+              </div>
+            </div>
+
+            <!-- Quantity & Seeker DOB Personalization Inputs -->
+            <div class="pdp-customization-row">
+              <div>
+                <label style="display: block; font-size: 0.76rem; color: var(--text-muted); margin-bottom: 6px;">QUANTITY</label>
+                <div class="pdp-qty-wrap">
+                  <button type="button" class="pdp-qty-btn" id="btnQtyMinus" aria-label="Decrease quantity">−</button>
+                  <span class="pdp-qty-val" id="qtyValue">1</span>
+                  <button type="button" class="pdp-qty-btn" id="btnQtyPlus" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+
+              <div class="pdp-consecration-input-box">
+                <label for="pdpConsecrationDOB" style="display: block; font-size: 0.76rem; color: var(--gold-400); margin-bottom: 6px;">
+                  ✦ DATE OF BIRTH (For Personalized Vedic Consecration)
+                </label>
+                <input type="date" id="pdpConsecrationDOB" class="pdp-consecration-input" placeholder="DD/MM/YYYY" />
+              </div>
+            </div>
+
+            <!-- Action CTA Buttons -->
+            <div class="pdp-action-buttons">
+              <button type="button" class="btn-pdp-cart" onclick="addToCartCurrent()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span>ADD TO CART</span>
+              </button>
+
+              <button type="button" class="btn-pdp-buy-now" onclick="buyNowCurrent()">
+                <span>⚡ BUY NOW (₹1,499)</span>
+              </button>
+            </div>
+
+            <!-- Delivery Pincode Checker -->
+            <div class="pdp-pincode-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <input type="text" id="pincodeInput" class="pdp-pincode-input" placeholder="Enter 6-digit Pincode to check delivery" maxlength="6" />
+              <button type="button" id="btnCheckPincode" class="pdp-pincode-btn">Check</button>
+            </div>
+            <div id="pdpPincodeResult" class="pdp-pincode-result"></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           TABBED PRODUCT KNOWLEDGE & SACRED INSTRUCTIONS
+           =================================================================== -->
+      <section class="pdp-tabs-section">
+        <div class="pdp-tabs-nav">
+          <button type="button" class="pdp-tab-btn active" data-tab="tabContentVedic">
+            🔮 Vedic Metaphysical Frequency
+          </button>
+          <button type="button" class="pdp-tab-btn" data-tab="tabContentAstro">
+            🪐 Astrological & Mulank Alignment
+          </button>
+          <button type="button" class="pdp-tab-btn" data-tab="tabContentRitual">
+            📿 Sacred Wearing & Cleansing Ritual
+          </button>
+          <button type="button" class="pdp-tab-btn" data-tab="tabContentCert">
+            📜 100% Lab Authenticity Certificate
+          </button>
+        </div>
+
+        <div class="pdp-tab-panel active" id="tabContentVedic"></div>
+        <div class="pdp-tab-panel" id="tabContentAstro"></div>
+        <div class="pdp-tab-panel" id="tabContentRitual"></div>
+        <div class="pdp-tab-panel" id="tabContentCert"></div>
+      </section>
+
+      <!-- ===================================================================
+           DETERMINISTIC NON-RANDOM HARMONIC RECOMMENDATIONS SECTION
+           =================================================================== -->
+      <section class="pdp-harmonic-section">
+        <header class="pdp-harmonic-header">
+          <div class="pdp-harmonic-kicker">
+            ✦ SACRED COMPATIBILITY • HARMONIC GEMSTONE RECOMMENDATIONS
+          </div>
+          <h2 class="pdp-harmonic-title">
+            Harmonic Companion Gemstones
+          </h2>
+          <p class="pdp-harmonic-subtitle">
+            Scientifically and astrologically paired based on Vedic planetary friendships and Chaldean acoustic frequencies. These companion crystals multiply this stone's prosperity and shielding vibrations.
+          </p>
+        </header>
+
+        <!-- Deterministic 4-Card Non-Random Recommendation Grid -->
+        <div class="pdp-harmonic-grid" id="pdpHarmonicGrid">
+          <!-- Populated by product.js -->
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SEEKER REVIEWS & VEDIC TESTIMONIALS
+           =================================================================== -->
+      <section style="max-width: 1260px; margin: 0 auto 80px; padding: 0 20px;">
+        <div style="background: rgba(19, 17, 14, 0.6); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 16px; padding: 36px 28px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 20px;">
+            <div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.4rem; color: #FFF; margin-bottom: 4px;">Verified Seeker Reviews</h3>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="background: var(--fk-green); color: #FFF; font-weight: 700; font-size: 0.82rem; padding: 2px 8px; border-radius: 4px;">4.9 ★</span>
+                <span style="color: var(--text-secondary); font-size: 0.88rem;">Based on 2,180 verified purchases across India</span>
+              </div>
+            </div>
+            <div style="color: var(--gold-400); font-size: 0.82rem; font-weight: 600;">
+              ✓ 100% Certified Genuine Vedic Reviews
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 18px;">
+              <div style="color: #FFB800; font-size: 0.9rem; margin-bottom: 6px;">★★★★★</div>
+              <h5 style="color: #FFF; font-size: 0.92rem; margin-bottom: 6px;">"Tangible surge in business orders within 2 weeks"</h5>
+              <p style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; margin-bottom: 10px;">
+                "I ordered this based on my Mulank 1 calculation. The quality of the crystal is extraordinary—cold to touch, flawless natural refraction. My pending contracts finally cleared."
+              </p>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">— Rajesh K., Mumbai • Verified Buyer</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 18px;">
+              <div style="color: #FFB800; font-size: 0.9rem; margin-bottom: 6px;">★★★★★</div>
+              <h5 style="color: #FFF; font-size: 0.92rem; margin-bottom: 6px;">"Authentic Vedic energization certificate included"</h5>
+              <p style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; margin-bottom: 10px;">
+                "The packaging is luxury grade. Came with a consecrated certificate signed by the temple pandit with wearing mantras. Felt calm and centered from the very first hour."
+              </p>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">— Sneha M., Bengaluru • Verified Buyer</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 10px; padding: 18px;">
+              <div style="color: #FFB800; font-size: 0.9rem; margin-bottom: 6px;">★★★★★</div>
+              <h5 style="color: #FFF; font-size: 0.92rem; margin-bottom: 6px;">"Comfortable elastic fit & beautiful natural beads"</h5>
+              <p style="color: var(--text-secondary); font-size: 0.82rem; line-height: 1.5; margin-bottom: 10px;">
+                "Was worried about wrist size, but the durable elastic fits perfectly. The energy of the beads is authentic. Ordering the companion harmonic stone now."
+              </p>
+              <div style="font-size: 0.74rem; color: var(--text-muted);">— Vikramaditya S., New Delhi • Verified Buyer</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===================================================================
+         SLIDE-IN SHOPPING CART DRAWER (FLIPKART STYLE)
+         =================================================================== -->
+    <div class="cart-drawer-overlay" id="cartDrawerOverlay">
+      <div class="cart-drawer-panel" id="cartDrawerPanel">
+        <div class="cart-drawer-header">
+          <div class="cart-header-title">
+            <span class="cart-icon-svg">🛍️</span>
+            <h3>My Sacred Cart (<span id="cartItemCount">0</span>)</h3>
+          </div>
+          <button type="button" class="btn-close-cart" id="btnCloseCart" aria-label="Close cart">✕</button>
+        </div>
+
+        <div class="cart-drawer-body" id="cartItemsContainer">
+          <!-- Cart items rendered dynamically -->
+        </div>
+
+        <div class="cart-drawer-footer" id="cartFooterSection">
+          <div class="cart-price-summary-box">
+            <h4 class="cart-summary-title">PRICE DETAILS</h4>
+            <div class="cart-summary-row">
+              <span>Price (<span id="cartSummaryItemCount">0</span> items)</span>
+              <span id="cartSummaryOriginalPrice">₹0</span>
+            </div>
+            <div class="cart-summary-row discount-row">
+              <span>Vedic Festive Discount</span>
+              <span id="cartSummaryDiscount">-₹0</span>
+            </div>
+            <div class="cart-summary-row">
+              <span>Delivery Charges</span>
+              <span class="free-text">FREE</span>
+            </div>
+            <div class="cart-summary-total-row">
+              <span>Total Amount</span>
+              <span id="cartSummaryTotalAmount">₹0</span>
+            </div>
+            <div class="cart-summary-savings" id="cartSummarySavings">
+              You will save <strong id="cartSavingsText">₹0</strong> on this order
+            </div>
+          </div>
+
+          <button type="button" class="btn-place-order-cart" id="btnPlaceOrderFromCart">
+            <span>PLACE ORDER</span>
+            <span class="cart-btn-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         CHECKOUT & ORDER MODAL (5-Point System with Razorpay + WhatsApp)
+         =================================================================== -->
+    <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="order-modal-dialog">
+
+        <!-- Header -->
+        <div class="modal-header-banner">
+          <div class="modal-header-title" id="modalTitle">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span>Order Sacred Gemstone Bracelet</span>
+          </div>
+          <button type="button" class="modal-close-btn" id="orderModalClose" aria-label="Close modal">✕</button>
+        </div>
+
+        <div class="modal-body">
+          <div id="orderFormView">
+
+            <!-- Selected Product Summary Strip -->
+            <div class="selected-product-summary-strip">
+              <div class="summary-img-wrap">
+                <img src="./NaturalCitrine.jpg" alt="Selected Bracelet" id="modalSelectedImg" />
+              </div>
+              <div class="summary-details">
+                <h4 class="summary-title" id="modalSelectedTitle">Sacred Energy Bracelet</h4>
+                <div class="summary-sku-row">
+                  <span id="modalSelectedSku">ID: GEM-CIT-01</span>
+                  <span>•</span>
+                  <span id="modalSelectedMulank">Mulank: Universal</span>
+                </div>
+                <div class="summary-price-badge">
+                  <s>₹2,500</s> <strong id="modalSelectedPrice">₹1,499/- (Special Offer)</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form -->
+            <form id="orderForm">
+              <!-- SECTION 1: CUSTOMER NAME -->
+              <div class="order-form-step-title">
+                <span>1.</span> <span>Customer Name</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="customerName">Full Legal Name <span class="req">*</span></label>
+                <input type="text" id="customerName" class="form-input" placeholder="e.g. Rahul Sharma" required />
+              </div>
+
+              <!-- SECTION 2: CONTACT DETAILS -->
+              <div class="order-form-step-title">
+                <span>2.</span> <span>Contact Details</span>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="customerPhone">WhatsApp / Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="customerPhone" class="form-input" placeholder="+91 98765 43210" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="customerEmail">Email Address (For Tax Receipt & Order ID) <span class="req">*</span></label>
+                  <input type="email" id="customerEmail" class="form-input" placeholder="rahul@example.com" required />
+                </div>
+              </div>
+
+              <!-- SECTION 3: DELIVERY ADDRESS -->
+              <div class="order-form-step-title">
+                <span>3.</span> <span>Delivery Address</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="addressStreet">House / Flat / Street / Landmark <span class="req">*</span></label>
+                <textarea id="addressStreet" class="form-textarea" placeholder="Flat 402, Lotus Residency, Near City Mall, MG Road" required></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="addressCity">City <span class="req">*</span></label>
+                  <input type="text" id="addressCity" class="form-input" placeholder="Mumbai" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="addressPincode">PIN Code <span class="req">*</span></label>
+                  <input type="text" id="addressPincode" class="form-input" placeholder="400001" maxlength="6" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="addressState">State</label>
+                <input type="text" id="addressState" class="form-input" placeholder="Maharashtra" value="Maharashtra" />
+              </div>
+
+              <!-- SECTION 4: CONSECRATION & SIZING -->
+              <div class="order-form-step-title">
+                <span>4.</span> <span>Consecration & Sizing Specifications</span>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="orderDOB">Date of Birth (For Personalized Consecration)</label>
+                  <input type="date" id="orderDOB" class="form-input" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="wristSize">Wrist Size</label>
+                  <select id="wristSize" class="form-select">
+                    <option value="Standard Free Size (7 to 7.5 inches elastic stretch)">Standard Elastic (7 to 7.5 Inches - Fits Most)</option>
+                    <option value="Small Wrist (6.5 inches)">Small Wrist (6.5 Inches)</option>
+                    <option value="Large Wrist (8 inches)">Large Wrist (8 Inches)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="order-form-actions" style="display: flex; gap: 12px; margin-top: 20px;">
+                <button type="button" class="btn-cancel-checkout" id="btnCancelOrder" style="flex: 1; height: 46px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #FFF; border-radius: 6px; cursor: pointer;">Cancel</button>
+                <button type="submit" class="btn-submit-checkout" id="btnSubmitOrder" style="flex: 2; height: 46px; background: linear-gradient(135deg, #F9ECC8 0%, #D4AF37 50%, #9F701B 100%); border: none; color: #000; font-weight: 800; border-radius: 6px; cursor: pointer;">
+                  <span>PROCEED TO PAYMENT →</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         FOOTER (Clean Luxury Layout matching Store)
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <img src="/static/data/logo-transparent.png" alt="Numerology Fortune" height="80" />
+            <p>Vedic & Chaldean Sound Vibration Science. Align your name and cosmic frequencies to manifest abundance.</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>SACRED SERVICES</h4>
+          <ul class="footer-links">
+            <li><a href="/service">Auspicious Name Correction</a></li>
+            <li><a href="/shop/">Mulank Crystal Shop</a></li>
+            <li><a href="/#powerSection">Chaldean Sound Chart</a></li>
+            <li><a href="/#videoSection">Sacred Video Archive</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>ASSURANCE & SUPPORT</h4>
+          <ul class="footer-links">
+            <li><a href="https://api.whatsapp.com/send?phone=919836394217" target="_blank" rel="noopener">WhatsApp Support (+91 98363 94217)</a></li>
+            <li><a href="mailto:support@numerologyfortune.com">support@numerologyfortune.com</a></li>
+            <li><a href="./index.html">100% Lab Tested Guarantee</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Numerology Fortune. All sacred sound vibrations and designs reserved.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- PDP Controller Script -->
+  <script src="./js/product.js?v=1.0"></script>
+</body>
+
+</html>

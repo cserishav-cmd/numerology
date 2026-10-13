@@ -1,0 +1,871 @@
+/* ==========================================================================
+   NUMEROLOGY FORTUNE — DEDICATED E-COMMERCE PRODUCT DETAIL PAGE (PDP)
+   Theme: Luxury Deep Obsidian Velvet with Celestial Gold Accents
+   Compatible with shop.css and style.css design systems
+   ========================================================================== */
+
+/* Breadcrumb Navigation */
+.pdp-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-muted, #8E8675);
+  margin-bottom: 24px;
+}
+
+.pdp-breadcrumb a {
+  color: var(--text-secondary, #C7BFA7);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pdp-breadcrumb a:hover {
+  color: var(--gold-400, #E5C378);
+}
+
+.pdp-breadcrumb-sep {
+  opacity: 0.4;
+  font-size: 0.75rem;
+}
+
+.pdp-breadcrumb-current {
+  color: var(--gold-300, #F6E6C2);
+  font-weight: 600;
+}
+
+/* PDP Main Container */
+.pdp-main-section {
+  position: relative;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 24px 20px 80px;
+}
+
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 50px;
+  align-items: start;
+}
+
+/* ==========================================================================
+   LEFT COLUMN: PRODUCT GALLERY & TRUST SIGNALS
+   ========================================================================== */
+.pdp-gallery-col {
+  position: sticky;
+  top: 90px;
+}
+
+.pdp-image-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 50%, #1A1612 0%, #0D0B08 100%);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdp-main-img {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.7));
+}
+
+.pdp-image-stage:hover .pdp-main-img {
+  transform: scale(1.06);
+}
+
+.pdp-stage-badges {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.pdp-stage-badge-vedic {
+  background: rgba(19, 17, 14, 0.85);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  backdrop-filter: blur(8px);
+  color: var(--gold-300, #F6E6C2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.pdp-stage-badge-mulank {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.95), rgba(162, 114, 24, 0.95));
+  color: #000;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+/* Thumbnail Carousel */
+.pdp-thumbs-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.pdp-thumb-item {
+  position: relative;
+  flex: 0 0 72px;
+  height: 72px;
+  background: #14110E;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.pdp-thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.pdp-thumb-item.active {
+  border-color: var(--gold-500, #D4AF37);
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.4);
+}
+
+.pdp-thumb-item .thumb-label {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  right: 2px;
+  background: rgba(0, 0, 0, 0.75);
+  font-size: 0.58rem;
+  text-align: center;
+  color: #FFF;
+  border-radius: 3px;
+  padding: 1px 0;
+  line-height: 1;
+}
+
+/* Trust Signals Grid */
+.pdp-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 14px;
+}
+
+.pdp-trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.pdp-trust-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.pdp-trust-text h5 {
+  font-size: 0.82rem;
+  color: #FFFFFF;
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.pdp-trust-text p {
+  font-size: 0.72rem;
+  color: var(--text-muted, #8E8675);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: PRODUCT DETAILS & BUYING ACTIONS
+   ========================================================================== */
+.pdp-info-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.pdp-header-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 999px;
+  color: var(--gold-400, #E5C378);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+  align-self: flex-start;
+}
+
+.pdp-product-title {
+  font-family: var(--font-serif, 'Cinzel', serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.25;
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.pdp-rating-sku-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pdp-rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--fk-green, #388E3C);
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.pdp-rating-count {
+  font-size: 0.84rem;
+  color: var(--text-secondary, #C7BFA7);
+}
+
+.pdp-assured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold-400, #E5C378);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: rgba(212, 175, 55, 0.08);
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.pdp-sku-badge {
+  font-size: 0.78rem;
+  color: var(--text-muted, #8E8675);
+  margin-left: auto;
+}
+
+/* Price Box */
+.pdp-price-box {
+  background: linear-gradient(135deg, rgba(25, 22, 18, 0.9) 0%, rgba(13, 11, 9, 0.95) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.pdp-price-primary-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.pdp-price-current {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1;
+}
+
+.pdp-price-original {
+  font-size: 1.25rem;
+  color: var(--text-muted, #8E8675);
+  text-decoration: line-through;
+}
+
+.pdp-price-discount-pill {
+  background: rgba(56, 142, 60, 0.18);
+  color: #4CAF50;
+  border: 1px solid rgba(76, 175, 80, 0.4);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.pdp-price-tax-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #C7BFA7);
+}
+
+/* Vibrational Keywords Tags */
+.pdp-keywords-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.pdp-kw-pill {
+  font-size: 0.78rem;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: var(--text-secondary, #C7BFA7);
+}
+
+/* Short Description */
+.pdp-short-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #C7BFA7);
+  margin-bottom: 22px;
+}
+
+/* Specifications / Size */
+.pdp-spec-box {
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.pdp-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  padding: 6px 0;
+}
+
+.pdp-spec-row:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.pdp-spec-label {
+  color: var(--text-muted, #8E8675);
+}
+
+.pdp-spec-value {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+/* Quantity & Personalization Inputs */
+.pdp-customization-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.pdp-qty-wrap {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+.pdp-qty-btn {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  width: 38px;
+  height: 42px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pdp-qty-btn:hover {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--gold-300, #F6E6C2);
+}
+
+.pdp-qty-val {
+  width: 44px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #FFFFFF;
+}
+
+.pdp-consecration-input-box {
+  flex: 1;
+  min-width: 200px;
+}
+
+.pdp-consecration-input {
+  width: 100%;
+  height: 42px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0 14px;
+  color: #FFFFFF;
+  font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.pdp-consecration-input:focus {
+  border-color: var(--gold-500, #D4AF37);
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+/* Action CTA Buttons */
+.pdp-action-buttons {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.btn-pdp-cart {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  background: rgba(19, 17, 14, 0.9);
+  color: var(--gold-300, #F6E6C2);
+  border: 1.5px solid var(--gold-500, #D4AF37);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-pdp-cart:hover {
+  background: rgba(212, 175, 55, 0.15);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.btn-pdp-buy-now {
+  flex: 1.25;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  background: linear-gradient(135deg, #F9ECC8 0%, #D4AF37 50%, #9F701B 100%);
+  color: #0A0806;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35);
+  transition: all 0.25s ease;
+}
+
+.btn-pdp-buy-now:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
+}
+
+/* Delivery Pincode Checker */
+.pdp-pincode-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.pdp-pincode-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.pdp-pincode-btn {
+  background: transparent;
+  border: none;
+  color: var(--gold-400, #E5C378);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.pdp-pincode-result {
+  font-size: 0.78rem;
+  color: #4CAF50;
+  margin-top: 6px;
+  display: none;
+}
+
+/* ==========================================================================
+   TABBED PRODUCT DETAILS & VEDIC ACCORDION
+   ========================================================================== */
+.pdp-tabs-section {
+  max-width: 1260px;
+  margin: 30px auto 60px;
+  padding: 0 20px;
+}
+
+.pdp-tabs-nav {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  margin-bottom: 30px;
+  overflow-x: auto;
+}
+
+.pdp-tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary, #C7BFA7);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 12px 20px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.pdp-tab-btn:hover {
+  color: var(--gold-300, #F6E6C2);
+}
+
+.pdp-tab-btn.active {
+  color: var(--gold-400, #E5C378);
+  border-bottom-color: var(--gold-500, #D4AF37);
+}
+
+.pdp-tab-panel {
+  display: none;
+  background: rgba(19, 17, 14, 0.6);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 14px;
+  padding: 30px;
+  line-height: 1.7;
+  color: var(--text-secondary, #C7BFA7);
+}
+
+.pdp-tab-panel.active {
+  display: block;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.pdp-tab-panel h3 {
+  font-family: var(--font-serif, 'Cinzel', serif);
+  font-size: 1.35rem;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+}
+
+.pdp-tab-panel p {
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+}
+
+.pdp-tab-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.pdp-tab-panel li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+}
+
+.pdp-tab-panel li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--gold-500, #D4AF37);
+  font-size: 0.8rem;
+}
+
+.pdp-mantra-box {
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 18px 0;
+}
+
+.pdp-mantra-title {
+  color: var(--gold-400, #E5C378);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.pdp-mantra-text {
+  font-family: var(--font-serif, serif);
+  font-size: 1.15rem;
+  color: #FFFFFF;
+  font-style: italic;
+  margin: 0;
+}
+
+/* ==========================================================================
+   ASTROLOGICALLY HARMONIC COMPATIBLE RECOMMENDATIONS (NON-RANDOM)
+   ========================================================================== */
+.pdp-harmonic-section {
+  max-width: 1260px;
+  margin: 60px auto 80px;
+  padding: 0 20px;
+}
+
+.pdp-harmonic-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.pdp-harmonic-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold-400, #E5C378);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.pdp-harmonic-title {
+  font-family: var(--font-serif, 'Cinzel', serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  color: #FFFFFF;
+  margin-bottom: 10px;
+}
+
+.pdp-harmonic-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary, #C7BFA7);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.pdp-harmonic-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.pdp-harmonic-card {
+  background: #13110E;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.pdp-harmonic-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.55);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+.pdp-harmonic-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle, #1A1612 0%, #0D0B08 100%);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.pdp-harmonic-img {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.pdp-harmonic-card:hover .pdp-harmonic-img {
+  transform: scale(1.08);
+}
+
+.pdp-harmonic-mulank-badge {
+  font-size: 0.72rem;
+  color: var(--gold-400, #E5C378);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.pdp-harmonic-name {
+  font-family: var(--font-serif, 'Cinzel', serif);
+  font-size: 1.05rem;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.pdp-harmonic-name:hover {
+  color: var(--gold-300, #F6E6C2);
+}
+
+.pdp-harmonic-reason-pill {
+  background: rgba(212, 175, 55, 0.08);
+  border-left: 3px solid var(--gold-500, #D4AF37);
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  color: #F8F4EC;
+  line-height: 1.35;
+  margin-bottom: 14px;
+  flex: 1;
+}
+
+.pdp-harmonic-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.pdp-harmonic-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.pdp-harmonic-rating {
+  background: var(--fk-green, #388E3C);
+  color: #FFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.pdp-harmonic-btn {
+  width: 100%;
+  padding: 9px 0;
+  background: transparent;
+  color: var(--gold-300, #F6E6C2);
+  border: 1px solid var(--gold-500, #D4AF37);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.pdp-harmonic-btn:hover {
+  background: var(--gold-500, #D4AF37);
+  color: #000;
+}
+
+/* ==========================================================================
+   RESPONSIVENESS (MOBILE & TABLET)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .pdp-gallery-col {
+    position: static;
+  }
+
+  .pdp-harmonic-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .pdp-main-section {
+    padding: 16px 14px 60px;
+  }
+
+  .pdp-product-title {
+    font-size: 1.55rem;
+  }
+
+  .pdp-price-current {
+    font-size: 1.85rem;
+  }
+
+  .pdp-action-buttons {
+    flex-direction: column;
+  }
+
+  .btn-pdp-cart,
+  .btn-pdp-buy-now {
+    width: 100%;
+    height: 48px;
+  }
+
+  .pdp-trust-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pdp-harmonic-grid {
+    grid-template-columns: 1fr;
+  }
+}

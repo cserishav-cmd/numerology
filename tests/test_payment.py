@@ -46,7 +46,7 @@ def test_api_payment_order_create():
     assert data["data"]["currency"] == "INR"
     assert data["data"]["key_id"] == settings.RAZORPAY_KEY_ID
 
-    # 2. Test dc_matrix order (19900 paise = ₹199)
+    # 2. Test dc_matrix order (1900 paise = ₹19)
     res_matrix = client.post("/api/payment/create-order", json={
         "name": "Arjun Sharma",
         "dob": "1992-05-14",
@@ -54,9 +54,9 @@ def test_api_payment_order_create():
     })
     assert res_matrix.status_code == 200
     matrix_data = res_matrix.json()
-    assert matrix_data["data"]["amount"] == 19900
+    assert matrix_data["data"]["amount"] == 1900
 
-    # 3. Test chaldean_chart order (19900 paise = ₹199)
+    # 3. Test chaldean_chart order (1900 paise = ₹19)
     res_chart = client.post("/api/payment/create-order", json={
         "name": "Arjun Sharma",
         "dob": "1992-05-14",
@@ -64,7 +64,7 @@ def test_api_payment_order_create():
     })
     assert res_chart.status_code == 200
     chart_data = res_chart.json()
-    assert chart_data["data"]["amount"] == 19900
+    assert chart_data["data"]["amount"] == 1900
 
 
 

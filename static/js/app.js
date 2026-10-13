@@ -4,8 +4,9 @@
    /api/payment/create-order, /api/payment/verify, /api/chart, /api/matrix)
    ========================================================================== */
 
-document.addEventListener("DOMContentLoaded", () => {
-  initPublicConfig();
+document.addEventListener("DOMContentLoaded", async () => {
+  loadSessionState();
+  await initPublicConfig();
   initModalTriggers();
   initMobileNav();
   initSegmentSelector();
@@ -18,12 +19,16 @@ document.addEventListener("DOMContentLoaded", () => {
   initEmailDispatch();
   initGemstoneOrderModal();
   initFooterAndLegalModals();
+  initVideoSection();
 
   // Initialize default active segment
   selectSegment("check_name", false);
 
   // Smoothly handle URL query actions without annoying auto-popups
   handleUrlSegmentParams();
+
+  // Initial render of mini recommendations
+  renderMiniRecommendations();
 });
 
 // Global Application State
@@ -49,10 +54,10 @@ const state = {
   pricing: {
     check_name_inr: 1499,
     check_name_paise: 149900,
-    dc_matrix_inr: 199,
-    dc_matrix_paise: 19900,
-    chaldean_chart_inr: 199,
-    chaldean_chart_paise: 19900,
+    dc_matrix_inr: 19,
+    dc_matrix_paise: 1900,
+    chaldean_chart_inr: 19,
+    chaldean_chart_paise: 1900,
     razorpay_key_id: "rzp_test_TeM8TCRKxXU4R8"
   }
 };
@@ -69,10 +74,10 @@ async function initPublicConfig() {
         state.pricing.razorpay_key_id = json.data.razorpay_key_id || state.pricing.razorpay_key_id;
         state.pricing.check_name_inr = json.data.check_name_price_inr || 1499;
         state.pricing.check_name_paise = json.data.check_name_price_paise || 149900;
-        state.pricing.dc_matrix_inr = json.data.dc_matrix_price_inr || 199;
-        state.pricing.dc_matrix_paise = json.data.dc_matrix_price_paise || 19900;
-        state.pricing.chaldean_chart_inr = json.data.chaldean_chart_price_inr || 199;
-        state.pricing.chaldean_chart_paise = json.data.chaldean_chart_price_paise || 19900;
+        state.pricing.dc_matrix_inr = json.data.dc_matrix_price_inr || 19;
+        state.pricing.dc_matrix_paise = json.data.dc_matrix_price_paise || 1900;
+        state.pricing.chaldean_chart_inr = json.data.chaldean_chart_price_inr || 19;
+        state.pricing.chaldean_chart_paise = json.data.chaldean_chart_price_paise || 1900;
 
         // Dynamically update UI price badges if elements exist
         const pCheckName = document.getElementById("priceDisplayCheckName");
@@ -85,6 +90,35 @@ async function initPublicConfig() {
         if (pPayDC) pPayDC.textContent = `₹${state.pricing.dc_matrix_inr.toLocaleString("en-IN")}`;
         const pPayChaldean = document.getElementById("priceDisplayPaywallChaldean");
         if (pPayChaldean) pPayChaldean.textContent = `₹${state.pricing.chaldean_chart_inr.toLocaleString("en-IN")}`;
+
+        // Top Navigation Service Pills
+        const pillCheck = document.getElementById("pillCheckName");
+        if (pillCheck) pillCheck.innerHTML = `<span class="pill-dot">✦</span> 1. Name Suggestions Only — ₹${state.pricing.check_name_inr.toLocaleString("en-IN")}`;
+        const pillDC = document.getElementById("pillDCMatrix");
+        if (pillDC) pillDC.innerHTML = `<span class="pill-dot">✦</span> 2. 9×9 DC Matrix Only — ₹${state.pricing.dc_matrix_inr}`;
+        const pillChaldean = document.getElementById("pillChaldeanChart");
+        if (pillChaldean) pillChaldean.innerHTML = `<span class="pill-dot">✦</span> 3. Chaldean Sound Chart Only — ₹${state.pricing.chaldean_chart_inr}`;
+
+        // Paywall Action Buttons
+        const bUnlockDC = document.getElementById("btnUnlockPaywallDCMatrixText");
+        if (bUnlockDC) bUnlockDC.textContent = `Unlock 9×9 Matrix — ₹${state.pricing.dc_matrix_inr} →`;
+        const bUnlockChaldean = document.getElementById("btnUnlockPaywallChaldeanChartText");
+        if (bUnlockChaldean) bUnlockChaldean.textContent = `Unlock Chaldean Chart — ₹${state.pricing.chaldean_chart_inr} →`;
+
+        // Homepage Standalone Cards
+        const homeDC = document.getElementById("homePriceDCMatrix");
+        if (homeDC) homeDC.textContent = `₹${state.pricing.dc_matrix_inr}`;
+        const homeChaldean = document.getElementById("homePriceChaldeanChart");
+        if (homeChaldean) homeChaldean.textContent = `₹${state.pricing.chaldean_chart_inr}`;
+        const homeBtnDC = document.getElementById("homeBtnDCMatrixText");
+        if (homeBtnDC) homeBtnDC.textContent = `Open 9×9 DC Matrix — ₹${state.pricing.dc_matrix_inr} →`;
+        const homeBtnChaldean = document.getElementById("homeBtnChaldeanChartText");
+        if (homeBtnChaldean) homeBtnChaldean.textContent = `Open Chaldean Chart — ₹${state.pricing.chaldean_chart_inr} →`;
+
+        // Re-render active segment with real-time pricing
+        if (typeof selectSegment === "function") {
+          selectSegment(state.activeSegment, false);
+        }
       }
     }
   } catch (e) {
@@ -473,7 +507,7 @@ function renderAnalysisResults(data) {
 }
 
 /* ==========================================================================
-   4. Razorpay Checkout Flow (Check Your Name ₹1499, DC Matrix ₹199, Chaldean Chart ₹199)
+   4. Razorpay Checkout Flow (Check Your Name ₹1499, DC Matrix ₹19, Chaldean Chart ₹19)
    ========================================================================== */
 function initRazorpayPaymentFlow() {
   const unlockCheckNameBtn = document.getElementById("btnUnlockCheckName") || document.getElementById("btnUnlockCorrection");
@@ -493,7 +527,7 @@ function initRazorpayPaymentFlow() {
     }
   });
 
-  // 9×9 DC Matrix (₹199 Standalone)
+  // 9×9 DC Matrix (₹19 Standalone)
   const handleDCMatrixClick = () => {
     if (state.unlocked.dc_matrix) {
       displayProductResult("dc_matrix");
@@ -510,7 +544,7 @@ function initRazorpayPaymentFlow() {
   });
   document.querySelectorAll(".btnTriggerDCMatrix").forEach(btn => btn.addEventListener("click", handleDCMatrixClick));
 
-  // Chaldean Sound Chart (₹199 Standalone)
+  // Chaldean Sound Chart (₹19 Standalone)
   const handleChaldeanClick = () => {
     if (state.unlocked.chaldean_chart) {
       displayProductResult("chaldean_chart");
@@ -800,7 +834,7 @@ async function displayProductResult(productType = "check_name", paymentId = "", 
     const successText = document.getElementById("paymentSuccessTextDC");
     if (successNotice) successNotice.classList.remove("hidden");
     if (successText) {
-      successText.textContent = `Payment Verified (₹199 · 9×9 Driver & Conductor Matrix • Ref: ${pid}${emailMsg})`;
+      successText.textContent = `Payment Verified (₹19 · 9×9 Driver & Conductor Matrix • Ref: ${pid}${emailMsg})`;
     }
 
     const emailInput = document.getElementById("inputEmailDCMatrix");
@@ -824,7 +858,7 @@ async function displayProductResult(productType = "check_name", paymentId = "", 
     const successText = document.getElementById("paymentSuccessTextChaldean");
     if (successNotice) successNotice.classList.remove("hidden");
     if (successText) {
-      successText.textContent = `Payment Verified (₹199 · Chaldean Sacred Sound Vibration Chart • Ref: ${pid}${emailMsg})`;
+      successText.textContent = `Payment Verified (₹19 · Chaldean Sacred Sound Vibration Chart • Ref: ${pid}${emailMsg})`;
     }
 
     const emailInput = document.getElementById("inputEmailChaldean");
@@ -863,6 +897,9 @@ async function displayProductResult(productType = "check_name", paymentId = "", 
     injectPostPaymentShopBanner(variantsContainer, userD);
     variantsContainer?.scrollIntoView({ behavior: "smooth" });
   }
+
+  saveSessionState();
+  renderMiniRecommendations();
 }
 
 async function fetchAndDisplayVariants(paymentId, productType) {
@@ -1155,334 +1192,232 @@ function renderNatalResonanceCard() {
 }
 
 // ==========================================================================
-// SACRED PRESCRIBED GEMSTONE CATALOG & MULANK MASTER BRACELETS (DOB-TUNED)
+// ==========================================================================
+// SACRED PRESCRIBED GEMSTONE CATALOG (FLIPKART-STYLE IMAGE 4 SPECIFICATION)
 // ==========================================================================
 
-const MULANK_PRESCRIBED_STONES = {
-  1: ["Natural Citrine", "Sunstone"],
-  2: ["Moonstone", "Aquamarine"],
-  3: ["Ametrine", "Citrine", "Aventurine", "Amethyst"],
-  4: ["Hematite", "Tiger Eye", "Black Tourmaline", "Smoky Quartz"],
-  5: ["Citrine", "Amethyst", "Ametrine", "Aquamarine"],
-  6: ["Rose Quartz", "Moonstone"],
-  7: ["Clear Quartz", "Selenite"],
-  8: ["Pyrite", "Hematite"],
-  9: ["Amethyst", "Citrine", "Ametrine"]
-};
-
-const MULANK_MASTER_BRACELETS = {
-  1: {
-    id: "BRAC-MUL-01",
-    name: "Mulank 1 — Solar Emperor Power Bracelet",
-    planet: "Sun (Surya) ✦ Divine Vitality & Leadership",
-    image: "/Shop/NaturalCitrine.jpg",
-    stones: ["Natural Citrine", "Sunstone"],
-    vibe: "Leadership • Divine Vitality • Supreme Confidence • Abundance",
-    lifeImpact: [
-      "Awakens supreme executive authority, public recognition, and bold decision-making.",
-      "Dissolves self-doubt, career hesitation, and fear of failure with blazing solar fire.",
-      "Attracts high-level career opportunities, financial victory, and leadership acclaim."
-    ]
-  },
-  2: {
-    id: "BRAC-MUL-02",
-    name: "Mulank 2 — Lunar Intuition & Peace Bracelet",
-    planet: "Moon (Chandra) ✦ Emotional Serenity & Deep Intuition",
-    image: "/Shop/Moonstone.jpg",
-    stones: ["Moonstone", "Aquamarine"],
-    vibe: "Inner Peace • Deep Intuition • Emotional Balance • Calm Expression",
-    lifeImpact: [
-      "Soothes mood swings, lunar anxiety, and mental overthinking into deep stillness.",
-      "Awakens piercing spiritual intuition and instinctive foresight for major life choices.",
-      "Cultivates eloquent, compassionate communication and healing harmony in all relationships."
-    ]
-  },
-  3: {
-    id: "BRAC-MUL-03",
-    name: "Mulank 3 — Cosmic Jupiter Abundance & Wisdom Bracelet",
-    planet: "Jupiter (Guru) ✦ Higher Wisdom, Expansion & Fortune",
-    image: "/Shop/Ametrine.jpg",
-    stones: ["Ametrine", "Citrine", "Aventurine", "Amethyst"],
-    vibe: "Creative Genius • Higher Wisdom • Wealth Expansion • Mental Clarity",
-    lifeImpact: [
-      "Multiplies intellectual brilliance, mentorship favor, and career promotion opportunities.",
-      "Channels unbounded creative inspiration into lucrative, successful real-world ventures.",
-      "Maintains divine spiritual grounding while unlocking exponential material prosperity."
-    ]
-  },
-  4: {
-    id: "BRAC-MUL-04",
-    name: "Mulank 4 — Supreme Shield & Grounding Bracelet",
-    planet: "Rahu ✦ Master Strategist, Stability & Psychic Protection",
-    image: "/Shop/Hematite.jpg",
-    stones: ["Hematite", "Tiger Eye", "Black Tourmaline", "Smoky Quartz"],
-    vibe: "Psychic Protection • Energetic Grounding • Willpower • Stability",
-    lifeImpact: [
-      "Constructs an impenetrable energetic shield against psychic attacks, evil eye, and sudden shocks.",
-      "Transforms chaotic overstimulation into grounded, strategic, unstoppable focus.",
-      "Neutralizes EMF electromagnetic stress and grounds nervous restlessness into solid stability."
-    ]
-  },
-  5: {
-    id: "BRAC-MUL-05",
-    name: "Mulank 5 — Mercury Rapid Growth & Magnetism Bracelet",
-    planet: "Mercury (Budh) ✦ Commerce, Intellect, Speed & Versatility",
-    image: "/Shop/Citrine.jpg",
-    stones: ["Citrine", "Amethyst", "Ametrine", "Aquamarine"],
-    vibe: "Commercial Acumen • Fluid Communication • Financial Luck • Adaptability",
-    lifeImpact: [
-      "Sharpens commercial acumen, sales negotiation power, and fast intellectual wit.",
-      "Attracts rapid business growth, lucrative trade deals, and financial luck in transactions.",
-      "Relieves burnout, calming a hyperactive mind while maintaining peak mental efficiency."
-    ]
-  },
-  6: {
-    id: "BRAC-MUL-06",
-    name: "Mulank 6 — Venusian Love & Luxury Magnetism Bracelet",
-    planet: "Venus (Shukra) ✦ Divine Beauty, Luxury, Magnetism & Affluence",
+const SACRED_GEMSTONES_CATALOG = [
+  {
+    id: "GEM-ROQ-13",
+    name: "Rose Quartz Sacred Crystal Energy Bracelet",
     image: "/Shop/RoseQuartz.jpg",
-    stones: ["Rose Quartz", "Moonstone"],
-    vibe: "Unconditional Love • Romantic Harmony • Artistic Grace • Luxury Magnetism",
-    lifeImpact: [
-      "Magnetizes devoted soulmate romance, marital harmony, and affectionate lifelong bonds.",
-      "Radiates captivating Venusian charm, social magnetism, and refined aesthetic luxury.",
-      "Heals deep emotional wounds and heart grief, replenishing aura with pure joyful radiance."
-    ]
+    rating: "4.9★",
+    reviewsCount: "(2,640)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 6",
+    relatedMulanks: [6]
   },
-  7: {
-    id: "BRAC-MUL-07",
-    name: "Mulank 7 — Ketu Mystic Awakening & Aura Purification Bracelet",
-    planet: "Ketu ✦ Spiritual Liberation, Higher Perception & Aura Cleansing",
-    image: "/Shop/ClearQuartz.jpg",
-    stones: ["Clear Quartz", "Selenite"],
-    vibe: "Pure Consciousness • Aura Cleansing • Deep Meditation • Sacred Vision",
-    lifeImpact: [
-      "Dissolves stubborn energetic blockages and karmic fog from your aura and chakras.",
-      "Deepens meditation, prayer, and yoga practice into profound transcendent peace.",
-      "Awakens mystical foresight and protects spiritual seekers from psychic disturbance."
-    ]
+  {
+    id: "GEM-MOO-03",
+    name: "Moonstone Sacred Crystal Energy Bracelet",
+    image: "/Shop/Moonstone.jpg",
+    rating: "4.9★",
+    reviewsCount: "(1,960)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 2, 6",
+    relatedMulanks: [2, 6]
   },
-  8: {
-    id: "BRAC-MUL-08",
-    name: "Mulank 8 — Saturn Karmic Wealth & Resilient Power Bracelet",
-    planet: "Saturn (Shani) ✦ Monumental Wealth, Mastery & Empire Building",
-    image: "/Shop/Pyrite.jpg",
-    stones: ["Pyrite", "Hematite"],
-    vibe: "Monumental Wealth • Iron Determination • Karmic Protection • Relentless Focus",
-    lifeImpact: [
-      "Attracts monumental long-term wealth, high-ticket deal closure, and asset creation.",
-      "Infuses your mind with iron perseverance to overcome delays and conquer life obstacles.",
-      "Protects against severe Saturnian karmic setbacks, legal traps, and financial bleeding."
-    ]
-  },
-  9: {
-    id: "BRAC-MUL-09",
-    name: "Mulank 9 — Mars Warrior Courage & Divine Wisdom Bracelet",
-    planet: "Mars (Mangal) ✦ Dynamic Courage, Victory & Tempered Passion",
-    image: "/Shop/Amethyst.jpg",
-    stones: ["Amethyst", "Citrine", "Ametrine"],
-    vibe: "Dynamic Courage • Tempered Passion • Abundant Victory • Spiritual Harmony",
-    lifeImpact: [
-      "Channels fiery Martian intensity into laser-focused strategic victory and leadership.",
-      "Tempers explosive frustration and impatience into calm, charismatic, respected authority.",
-      "Fuses unstoppable courage with spiritual wisdom to achieve peak career milestones."
-    ]
-  }
-};
-
-const GEMSTONES_PRESCRIPTION_CATALOG = {
-  "Natural Citrine": {
-    id: "GEM-NCIT-09",
-    name: "Natural Citrine Wealth & Radiance Bracelet",
+  {
+    id: "GEM-NCIT-01",
+    name: "Natural Citrine Sacred Crystal Energy Bracelet",
     image: "/Shop/NaturalCitrine.jpg",
-    planet: "Sun (Surya) Resonance ✦ Solar Plexus Chakra",
-    vibe: "Abundance • Solar Power • Confidence • Prosperity",
-    lifeImpact: [
-      "Draws unexpected wealth opportunities, business expansion, and financial security.",
-      "Dissolves self-doubt, fear of failure, and lethargy with warm solar radiance.",
-      "Cleanses the solar plexus chakra to command respect, authority, and executive clarity."
-    ]
+    rating: "4.9★",
+    reviewsCount: "(2,180)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 1, 3, 5, 9",
+    relatedMulanks: [1, 3, 5, 9]
   },
-  "Sunstone": {
-    id: "GEM-SUN-11",
-    name: "Sacred Sunstone Leadership & Vitality Bracelet",
+  {
+    id: "GEM-SUN-02",
+    name: "Sunstone Sacred Crystal Energy Bracelet",
     image: "/Shop/Sunstone.jpg",
-    planet: "Sun (Surya) Resonance ✦ Sacral & Solar Chakra",
-    vibe: "Vitality • Charisma • Willpower • Solar Fortune",
-    lifeImpact: [
-      "Ignites charismatic personal presence and social magnetism in high-stakes negotiations.",
-      "Restores physical stamina, banishes fatigue, and shields against energetic exhaustion.",
-      "Aligns your aura with Sun vibrations for public fame, honors, and professional triumph."
-    ]
+    rating: "4.8★",
+    reviewsCount: "(1,420)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 1",
+    relatedMulanks: [1]
   },
-  "Moonstone": {
-    id: "GEM-MOO-08",
-    name: "Sacred Rainbow Moonstone Intuition & Calm Bracelet",
-    image: "/Shop/Moonstone.jpg",
-    planet: "Moon (Chandra) Resonance ✦ Third Eye & Crown Chakra",
-    vibe: "Inner Peace • Deep Intuition • Emotional Poise • Lunar Grace",
-    lifeImpact: [
-      "Dissolves anxiety, overthinking, and restless mood swings with tranquil lunar vibrations.",
-      "Awakens psychic intuition, spiritual instinct, and lucid clarity during pivotal decisions.",
-      "Brings deep harmony to personal relationships, emotional healing, and restful sleep."
-    ]
-  },
-  "Aquamarine": {
-    id: "GEM-AQU-03",
-    name: "Sacred Aquamarine Serenity & Eloquence Bracelet",
+  {
+    id: "GEM-AQU-04",
+    name: "Aquamarine Sacred Crystal Energy Bracelet",
     image: "/Shop/Aquamarine.jpg",
-    planet: "Moon & Mercury Resonance ✦ Throat Chakra",
-    vibe: "Tranquility • Eloquence • Clear Speech • Aura Shield",
-    lifeImpact: [
-      "Unblocks the throat chakra for persuasive, articulate, and magnetic verbal communication.",
-      "Washes away pent-up emotional frustration, stress, and anger like ocean waves.",
-      "Protects personal energy fields against hostile environments and negativity."
-    ]
+    rating: "4.8★",
+    reviewsCount: "(1,150)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 2, 5",
+    relatedMulanks: [2, 5]
   },
-  "Ametrine": {
-    id: "GEM-AMT-02",
-    name: "Sacred Ametrine Dual-Ray Clarity & Balance Bracelet",
+  {
+    id: "GEM-AMT-05",
+    name: "Ametrine Sacred Crystal Energy Bracelet",
     image: "/Shop/Ametrine.jpg",
-    planet: "Jupiter & Mercury Resonance ✦ Solar & Crown Synergy",
-    vibe: "Creative Genius • Balance • Mental Focus • Spiritual Abundance",
-    lifeImpact: [
-      "Fuses Citrine's wealth frequency with Amethyst's spiritual peace for laser-focused genius.",
-      "Eliminates mental confusion, creative blocks, and burnout during heavy workloads.",
-      "Harmonizes intellect with higher intuition for prosperous, balanced life decisions."
-    ]
+    rating: "5.0★",
+    reviewsCount: "(2,490)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 3, 5, 9",
+    relatedMulanks: [3, 5, 9]
   },
-  "Citrine": {
+  {
     id: "GEM-CIT-06",
-    name: "Merchant's Golden Citrine Prosperity Bracelet",
+    name: "Golden Citrine Sacred Crystal Energy Bracelet",
     image: "/Shop/Citrine.jpg",
-    planet: "Jupiter & Mercury Resonance ✦ Solar Plexus Chakra",
-    vibe: "Wealth Magnet • Joy • Commercial Success • Abundance",
-    lifeImpact: [
-      "Known traditionally as the 'Merchant's Stone' to multiply commercial turnover and profits.",
-      "Transforms heavy negative thoughts into joyous optimism, motivation, and radiant confidence.",
-      "Never absorbs negative energy; continuously dispenses warm, expansive solar vibrations."
-    ]
+    rating: "4.9★",
+    reviewsCount: "(1,840)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 3, 5, 9",
+    relatedMulanks: [3, 5, 9]
   },
-  "Aventurine": {
-    id: "GEM-AVE-04",
-    name: "Green Aventurine Fortune & Growth Bracelet",
+  {
+    id: "GEM-AVE-07",
+    name: "Green Aventurine Sacred Crystal Energy Bracelet",
     image: "/Shop/Aventurine.jpg",
-    planet: "Mercury & Jupiter Resonance ✦ Heart Chakra",
-    vibe: "Good Fortune • Growth • Heart Healing • Prosperity",
-    lifeImpact: [
-      "Known as the premier stone of opportunity and winning energy in career and investments.",
-      "Releases old patterns, emotional baggage, and heart distress to welcome fresh beginnings.",
-      "Boosts vitality, perseverance, and practical problem-solving in competitive fields."
-    ]
+    rating: "4.8★",
+    reviewsCount: "(1,670)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 3",
+    relatedMulanks: [3]
   },
-  "Amethyst": {
-    id: "GEM-AME-01",
-    name: "Sacred Royal Amethyst Spiritual Shield Bracelet",
+  {
+    id: "GEM-AME-08",
+    name: "Amethyst Sacred Crystal Energy Bracelet",
     image: "/Shop/Amethyst.jpg",
-    planet: "Jupiter & Saturn Resonance ✦ Crown Chakra",
-    vibe: "Crown Chakra Awakening • Divine Peace • Sleep & Sobriety",
-    lifeImpact: [
-      "Shields your aura with a violet spiritual flame that repels negativity, evil eye, and ill-will.",
-      "Quiets a hyperactive racing mind to cultivate serene meditation and restorative sleep.",
-      "Breaks compulsive habits, emotional dependencies, and stress-induced anxiety."
-    ]
+    rating: "4.9★",
+    reviewsCount: "(2,310)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 3, 5, 9",
+    relatedMulanks: [3, 5, 9]
   },
-  "Hematite": {
-    id: "GEM-HEM-07",
-    name: "Mirror Hematite Supreme Grounding & Armor Bracelet",
-    image: "/Shop/Hematite.jpg",
-    planet: "Saturn & Rahu Resonance ✦ Root Chakra",
-    vibe: "Iron Grounding • Willpower • Mental Clarity • Defense",
-    lifeImpact: [
-      "Anchors your nervous system into deep physical stability and unshakeable inner resilience.",
-      "Reflects negative planetary afflictions, toxic comments, and psychic drainage like a mirror.",
-      "Enhances memory, logical calculation, and disciplined concentration under intense pressure."
-    ]
-  },
-  "Tiger Eye": {
-    id: "GEM-TIG-12",
-    name: "Golden Tiger Eye Courage & Fierce Focus Bracelet",
-    image: "/Shop/TigerEye.jpg",
-    planet: "Rahu & Sun Resonance ✦ Solar Plexus & Root",
-    vibe: "Fierce Courage • Wealth Protection • Action • Focus",
-    lifeImpact: [
-      "Instills the fierce courage of a tiger to conquer daunting obstacles and seize profitable deals.",
-      "Guards your accumulated savings and investments against impulsive losses and deceit.",
-      "Grounds scattered willpower into relentless, successful daily execution."
-    ]
-  },
-  "Black Tourmaline": {
-    id: "GEM-BTR-05",
-    name: "Black Tourmaline Absolute Psychic Shield Bracelet",
+  {
+    id: "GEM-BTR-11",
+    name: "Black Tourmaline Sacred Crystal Energy Bracelet",
     image: "/Shop/BlackTourmaline.jpg",
-    planet: "Rahu & Saturn Resonance ✦ Earth Star & Root",
-    vibe: "Psychic Shield • EMF Defense • Toxin Purge • Aura Cleanse",
-    lifeImpact: [
-      "The ultimate occult shield against psychic attacks, evil eye (Nazar), and negative entities.",
-      "Neutralizes harmful electromagnetic smog from laptops, phones, and high-tech environments.",
-      "Grounds root chakra energy to eliminate chronic worry, panic, and fatigue."
-    ]
+    rating: "5.0★",
+    reviewsCount: "(2,780)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 4",
+    relatedMulanks: [4]
   },
-  "Smoky Quartz": {
-    id: "GEM-SMQ-10",
-    name: "Smoky Quartz Negative Energy Transmutation Bracelet",
+  {
+    id: "GEM-TIG-10",
+    name: "Tiger Eye Sacred Crystal Energy Bracelet",
+    image: "/Shop/TigerEye.jpg",
+    rating: "4.9★",
+    reviewsCount: "(2,050)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 4",
+    relatedMulanks: [4]
+  },
+  {
+    id: "GEM-HEM-09",
+    name: "Hematite Sacred Crystal Energy Bracelet",
+    image: "/Shop/Hematite.jpg",
+    rating: "4.8★",
+    reviewsCount: "(1,390)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 4, 8",
+    relatedMulanks: [4, 8]
+  },
+  {
+    id: "GEM-SMQ-12",
+    name: "Smoky Quartz Sacred Crystal Energy Bracelet",
     image: "/Shop/SmokyQuartz.jpg",
-    planet: "Rahu & Saturn Resonance ✦ Root Chakra",
-    vibe: "Detoxification • Emotional Stability • Resilience • Grounding",
-    lifeImpact: [
-      "Absorbs heavy emotional pain, depression, and tension, transmuting them into neutral light.",
-      "Provides unwavering emotional stamina during life crises, career shifts, and challenges.",
-      "Deepens grounding connection to the earth for practical, clear-headed survival instincts."
-    ]
+    rating: "4.7★",
+    reviewsCount: "(920)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 4",
+    relatedMulanks: [4]
   },
-  "Rose Quartz": {
-    id: "GEM-RSQ-13",
-    name: "Natural Rose Quartz Divine Love & Magnetism Bracelet",
-    image: "/Shop/RoseQuartz.jpg",
-    planet: "Venus (Shukra) Resonance ✦ Heart Chakra Frequency",
-    vibe: "Unconditional Love • Romantic Harmony • Self-Healing • Grace",
-    lifeImpact: [
-      "Opens the heart chakra to attract devoted soulmate love, romantic commitment, and deep affection.",
-      "Heals emotional heartbreak, dissolves trauma, and restores compassionate self-esteem.",
-      "Radiates soft Venusian beauty and grace that inspires trust and affection from everyone around you."
-    ]
-  },
-  "Clear Quartz": {
+  {
     id: "GEM-CLQ-14",
-    name: "Sacred Clear Quartz Master Healer & Amplifier Bracelet",
+    name: "Clear Quartz Sacred Crystal Energy Bracelet",
     image: "/Shop/ClearQuartz.jpg",
-    planet: "Ketu & Crown Resonance ✦ All 7 Chakras Harmonizer",
-    vibe: "Crown Awakening • Frequency Amplification • Purity • Clarity",
-    lifeImpact: [
-      "Amplifies the vibrational power of all other crystals and your sacred name frequencies ten-fold.",
-      "Cleanses energetic blockages from all 7 chakras, bringing pristine mental and spiritual focus.",
-      "Connects your conscious mind with divine cosmic guidance and intuitive foresight."
-    ]
+    rating: "4.9★",
+    reviewsCount: "(2,120)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 7",
+    relatedMulanks: [7]
   },
-  "Selenite": {
+  {
     id: "GEM-SEL-15",
-    name: "Pure Selenite Moon-Ray Aura Purification Bracelet",
+    name: "Selenite Sacred Crystal Energy Bracelet",
     image: "/Shop/Selenite.jpg",
-    planet: "Moon & Ketu Resonance ✦ Crown & Soul Star Chakra",
-    vibe: "Divine Light • Aura Cleansing • High Vibration • Serenity",
-    lifeImpact: [
-      "Dissolves stagnant aura baggage and energetic blockages with pure ethereal liquid light.",
-      "Instantly clears spiritual clutter, offering divine serenity, peaceful thoughts, and meditation depth.",
-      "Infuses your subtle energy field with celestial protection and angelic harmony."
-    ]
+    rating: "4.8★",
+    reviewsCount: "(1,580)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 7",
+    relatedMulanks: [7]
   },
-  "Pyrite": {
+  {
     id: "GEM-PYR-16",
-    name: "Golden Pyrite (Fool's Gold) Monumental Wealth Bracelet",
+    name: "Pyrite Sacred Crystal Energy Bracelet",
     image: "/Shop/Pyrite.jpg",
-    planet: "Saturn (Shani) Resonance ✦ Solar Plexus & Root",
-    vibe: "Monumental Wealth • Iron Determination • Karmic Mastery • Success",
-    lifeImpact: [
-      "The premier stone for massive wealth manifestation, high-ticket deal closure, and empire building.",
-      "Harnesses Saturnian perseverance to overcome insurmountable career obstacles and delays.",
-      "Shields personal wealth from financial bleeding, fraud, and deceptive partnerships."
-    ]
+    rating: "5.0★",
+    reviewsCount: "(3,150)",
+    priceCurrent: 1499,
+    priceOriginal: 2500,
+    discount: "40% off",
+    perk: "Free delivery • Vedic Consecrated",
+    mulankTag: "✦ MULANK 8",
+    relatedMulanks: [8]
   }
+];
+
+// Fallback lookup for master talismans
+const MULANK_MASTER_BRACELETS = {
+  1: { name: "Mulank 1 — Solar Emperor Power Bracelet", planet: "Sun (Surya)" },
+  2: { name: "Mulank 2 — Lunar Intuition & Peace Bracelet", planet: "Moon (Chandra)" },
+  3: { name: "Mulank 3 — Cosmic Jupiter Abundance Bracelet", planet: "Jupiter (Guru)" },
+  4: { name: "Mulank 4 — Supreme Shield & Grounding Bracelet", planet: "Rahu" },
+  5: { name: "Mulank 5 — Mercury Rapid Growth Bracelet", planet: "Mercury (Budh)" },
+  6: { name: "Mulank 6 — Venusian Love & Luxury Magnetism Bracelet", planet: "Venus (Shukra)" },
+  7: { name: "Mulank 7 — Ketu Mystic Awakening Bracelet", planet: "Ketu" },
+  8: { name: "Mulank 8 — Saturn Karmic Wealth Bracelet", planet: "Saturn (Shani)" },
+  9: { name: "Mulank 9 — Mars Warrior Courage Bracelet", planet: "Mars (Mangal)" }
 };
 
 function renderPrescribedGemstoneProducts(driverNum, containerId) {
@@ -1490,144 +1425,238 @@ function renderPrescribedGemstoneProducts(driverNum, containerId) {
   if (!container) return;
 
   const d = parseInt(driverNum, 10) || 6;
-  const dobInput = document.getElementById("inputDOB")?.value || "24-08-2005";
-  const fullName = document.getElementById("inputFullName")?.value.trim() || "Seeker";
-
-  // Typewriter animation on service banner
-  const twEl = document.getElementById("serviceTypewriterText");
-  const shopRedirectBtn = document.getElementById("btnServiceRedirectShop");
-  if (shopRedirectBtn) {
-    shopRedirectBtn.href = `/shop/?mulank=${d}&matched=true`;
-  }
-  if (twEl) {
-    const planetName = MULANK_MASTER_BRACELETS[d]?.planet || "Cosmic Planet";
-    const msg = `🎯 Cosmic Match Confirmed: Based on your Driver ${d} (${planetName}), our Vedic engine has prescribed authentic consecrated crystal remedies for your aura.`;
-    let charIdx = 0;
-    twEl.textContent = "";
-    clearInterval(window._serviceTypeInt);
-    window._serviceTypeInt = setInterval(() => {
-      if (charIdx < msg.length) {
-        twEl.textContent += msg.charAt(charIdx++);
-      } else {
-        clearInterval(window._serviceTypeInt);
-      }
-    }, 25);
-  }
-
-  // Prescribed stone names for this Driver
-  const stoneNames = MULANK_PRESCRIBED_STONES[d] || ["Rose Quartz", "Moonstone"];
-  const masterTalisman = MULANK_MASTER_BRACELETS[d];
-
-  // Build product list: Master Talisman FIRST, followed by individual prescribed crystals
-  const productsToRender = [];
-  if (masterTalisman) {
-    productsToRender.push({
-      id: masterTalisman.id,
-      name: masterTalisman.name,
-      image: masterTalisman.image,
-      planet: masterTalisman.planet,
-      vibe: masterTalisman.vibe,
-      lifeImpact: masterTalisman.lifeImpact,
-      mulank: d,
-      stones: masterTalisman.stones.join(", "),
-      isMaster: true
-    });
-  }
-
-  stoneNames.forEach((sName) => {
-    const gem = GEMSTONES_PRESCRIPTION_CATALOG[sName];
-    if (gem) {
-      productsToRender.push({
-        id: gem.id,
-        name: gem.name,
-        image: gem.image,
-        planet: gem.planet,
-        vibe: gem.vibe,
-        lifeImpact: gem.lifeImpact,
-        mulank: d,
-        stones: sName,
-        isMaster: false
-      });
-    }
-  });
+  const filtered = SACRED_GEMSTONES_CATALOG.filter((gem) => gem.relatedMulanks.includes(d));
 
   container.innerHTML = "";
 
-  productsToRender.forEach((prod) => {
+  filtered.forEach((prod) => {
     const card = document.createElement("div");
-    card.className = "prescribed-product-card";
-
-    const topTagText = prod.isMaster
-      ? `✦ MASTER TALISMAN • DRIVER ${d} SYNERGY`
-      : `✦ 100% NATURAL CERTIFIED GEMSTONE • DRIVER ${d}`;
-
-    const impactHtml = prod.lifeImpact
-      .map((item) => `<li class="life-impact-item">${item}</li>`)
-      .join("");
-
-    const waMsg = encodeURIComponent(
-      `Hello Numerology Fortune, I want to order the consecrated ${prod.name} (Flat ₹1,499 offer) for my DOB: ${dobInput}, Name: ${fullName}.`
-    );
-    const waUrl = `https://api.whatsapp.com/send?phone=919836394217&text=${waMsg}`;
-
+    card.className = "fk-product-card";
+    card.dataset.id = prod.id;
     card.innerHTML = `
-      <div class="prescribed-card-top-tag">
-        <span>${topTagText}</span>
-        <span style="color: #34D399; font-size: 0.72rem; font-weight: 700;">● Consecrated Stock</span>
-      </div>
-      <div class="prescribed-card-visual">
-        <img src="${prod.image}" alt="${prod.name}" class="prescribed-card-img" loading="lazy" />
-      </div>
-      <div class="prescribed-card-content">
-        <h4 class="prescribed-card-title">${prod.name}</h4>
-        <span class="prescribed-card-planet-tag">✦ ${prod.planet}</span>
-        <div class="prescribed-card-vibe">"${prod.vibe}"</div>
-
-        <div class="prescribed-life-impact-box">
-          <span class="life-impact-heading">✦ How This Sacred Bracelet Transforms Your Life:</span>
-          <ul class="life-impact-list">
-            ${impactHtml}
-          </ul>
-        </div>
-
-        <div class="prescribed-consecration-note">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2">
-            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+      <div class="fk-card-badges">
+        <span class="fk-badge-assured">⚡ VEDIC ASSURED</span>
+        <button type="button" class="fk-wishlist-btn" aria-label="Save to Wishlist">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06a5.5 5.5 0 0 0 0-7.78z"></path>
           </svg>
-          <span>Consecrated for DOB: <strong>${dobInput}</strong> with Vedic Pran Pratishtha</span>
+        </button>
+      </div>
+      <div class="fk-card-img-wrap">
+        <img src="${prod.image}" alt="${prod.name}" class="fk-card-img" loading="lazy" />
+      </div>
+      <div class="fk-card-content">
+        <div class="fk-card-mulank-tag">${prod.mulankTag}</div>
+        <h4 class="fk-card-title">${prod.name}</h4>
+        <div class="fk-card-rating-row">
+          <span class="fk-rating-badge">${prod.rating}</span>
+          <span class="fk-rating-count">${prod.reviewsCount}</span>
         </div>
-
-        <div class="prescribed-card-pricing">
-          <span class="prescribed-curr-price">₹1,499</span>
-          <span class="prescribed-old-price">₹2,500</span>
-          <span class="prescribed-discount-pill">Save 40% (₹1,001 OFF)</span>
+        <div class="fk-card-price-row">
+          <span class="fk-price-current">₹${prod.priceCurrent.toLocaleString("en-IN")}</span>
+          <span class="fk-price-original">₹${prod.priceOriginal.toLocaleString("en-IN")}</span>
+          <span class="fk-price-discount">${prod.discount}</span>
         </div>
-
-        <div class="prescribed-card-actions">
-          <button type="button" class="btn-order-stone-rzp" data-product-id="${prod.id}">
-            <span>✦ Order Consecrated Bracelet — ₹1,499</span>
-          </button>
-          <a href="/shop/?mulank=${d}&matched=true" class="btn-prescribed-store-redirect">
-            <span>🛍️ View in Sacred Gemstone Store (Flipkart Style) →</span>
-          </a>
-          <a href="${waUrl}" target="_blank" rel="noopener" class="btn-order-stone-wa">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
-              <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.18-.543-1.897-.787-3.119-2.73-3.214-2.857-.093-.127-.768-1.022-.768-1.95 0-.928.487-1.385.661-1.574.174-.189.381-.237.508-.237.126 0 .253.003.363.008.117.006.274-.045.428.327.16.386.545 1.332.593 1.43.048.099.08.214.015.342-.064.129-.096.209-.191.319-.095.109-.2.245-.286.329-.095.094-.194.196-.083.387.111.19.493.814 1.057 1.318.727.648 1.341.85 1.531.945.191.096.302.08.414-.048.111-.127.476-.556.603-.746.127-.19.254-.159.428-.095.175.064 1.11.523 1.301.619.191.095.318.143.366.222.048.08.048.461-.096.866zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.66 1.434 5.178L2 22l4.981-1.396A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/>
-            </svg>
-            <span>Or Order via WhatsApp (+91 98363 94217)</span>
-          </a>
-        </div>
-
-        <div class="prescribed-card-trust-row">
-          <span>✓ 100% Certified Natural</span>
-          <span>✓ Vedic Pran Pratishtha</span>
-          <span>✓ Pan-India Delivery Included</span>
+        <div class="fk-card-perks">${prod.perk}</div>
+        <div class="fk-card-actions">
+          <button type="button" class="btn-card-add-cart">Add to Cart</button>
+          <button type="button" class="btn-card-buy-now">Buy Now</button>
         </div>
       </div>
     `;
 
-    card.querySelector(".btn-order-stone-rzp")?.addEventListener("click", () => {
-      openGemstoneOrderModal(prod);
+    // Wishlist Toggle
+    const wishBtn = card.querySelector(".fk-wishlist-btn");
+    wishBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      wishBtn.classList.toggle("active");
+      const isAct = wishBtn.classList.contains("active");
+      wishBtn.style.color = isAct ? "#EF4444" : "rgba(255, 255, 255, 0.8)";
+    });
+
+    const triggerOrder = () => {
+      openGemstoneOrderModal({
+        id: prod.id,
+        name: prod.name,
+        image: prod.image,
+        mulank: d,
+        stones: prod.name
+      });
+    };
+
+    card.querySelector(".btn-card-buy-now")?.addEventListener("click", triggerOrder);
+    card.querySelector(".btn-card-add-cart")?.addEventListener("click", triggerOrder);
+    card.querySelector(".fk-card-img-wrap")?.addEventListener("click", triggerOrder);
+    card.querySelector(".fk-card-title")?.addEventListener("click", triggerOrder);
+
+    container.appendChild(card);
+  });
+}
+
+
+/* ==========================================================================
+   SESSION TEMPORARY STORAGE & MINI RECOMMENDATIONS LOGIC
+   Persists unlocked services across page reloads until browser is closed
+   ========================================================================== */
+const SESSION_STORAGE_KEY = "nf_session_storage_state";
+
+function saveSessionState() {
+  try {
+    const data = {
+      unlocked: state.unlocked,
+      isPaid: state.isPaid,
+      isMatrixPaid: state.isMatrixPaid,
+      paymentId: state.paymentId,
+      orderId: state.orderId,
+      userData: {
+        fullName: document.getElementById("inputFullName")?.value.trim() || "",
+        dob: document.getElementById("inputDOB")?.value || "",
+        gender: document.getElementById("selectGender")?.value || "Male",
+        email: (typeof getUserEmail === "function" ? getUserEmail() : "") || ""
+      },
+      currentAnalysis: state.currentAnalysis
+    };
+    sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(data));
+  } catch (e) {
+    console.warn("Could not save to sessionStorage", e);
+  }
+}
+
+function loadSessionState() {
+  try {
+    const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (!data) return;
+
+    if (data.unlocked) {
+      state.unlocked = { ...state.unlocked, ...data.unlocked };
+    }
+    if (data.isPaid) state.isPaid = true;
+    if (data.isMatrixPaid) state.isMatrixPaid = true;
+    if (data.paymentId) state.paymentId = data.paymentId;
+    if (data.orderId) state.orderId = data.orderId;
+    if (data.currentAnalysis) state.currentAnalysis = data.currentAnalysis;
+
+    if (data.userData) {
+      const fn = document.getElementById("inputFullName");
+      const db = document.getElementById("inputDOB");
+      const gd = document.getElementById("selectGender");
+      const em = document.getElementById("inputEmail");
+      if (fn && data.userData.fullName) fn.value = data.userData.fullName;
+      if (db && data.userData.dob) db.value = data.userData.dob;
+      if (gd && data.userData.gender) gd.value = data.userData.gender;
+      if (em && data.userData.email) em.value = data.userData.email;
+    }
+  } catch (e) {
+    console.warn("Could not load from sessionStorage", e);
+  }
+}
+
+function renderMiniRecommendations() {
+  const section = document.getElementById("serviceMiniRecommendationsSection");
+  const container = document.getElementById("miniRecCardsGrid");
+  if (!section || !container) return;
+
+  const items = [];
+
+  if (!state.unlocked.check_name) {
+    items.push({
+      key: "check_name",
+      className: "card-check-name",
+      tag: "✦ AUSPICIOUS SPELLINGS",
+      tagColor: "#D4AF37",
+      title: "Check Your Name Variations",
+      desc: "3–5 personalized auspicious spelling variations designed around your Driver & Conductor frequencies with zero change in pronunciation.",
+      price: state.pricing.check_name_inr,
+      oldPrice: 2999,
+      discount: "50% OFF",
+      discountBg: "rgba(212, 175, 55, 0.2)",
+      discountColor: "#FDE68A",
+      btnText: `Unlock Name Spellings — ₹${state.pricing.check_name_inr.toLocaleString("en-IN")} →`,
+      btnBg: "linear-gradient(135deg, #D4AF37 0%, #B68334 100%)",
+      btnColor: "#0E0C09"
+    });
+  }
+
+  if (!state.unlocked.dc_matrix) {
+    items.push({
+      key: "dc_matrix",
+      className: "card-dc-matrix",
+      tag: "✦ 81-CELL MATRIX ARCHIVE",
+      tagColor: "#C084FC",
+      title: "9×9 DC Power Matrix",
+      desc: "Complete 81-intersection symmetric energy matrix highlighting your specific Driver & Conductor cosmic cell and optimal compound roots.",
+      price: state.pricing.dc_matrix_inr,
+      oldPrice: 199,
+      discount: "90% OFF",
+      discountBg: "rgba(168, 85, 247, 0.2)",
+      discountColor: "#E9D5FF",
+      btnText: `Unlock 9×9 Matrix — ₹${state.pricing.dc_matrix_inr} →`,
+      btnBg: "linear-gradient(135deg, #9333EA 0%, #7E22CE 100%)",
+      btnColor: "#FFFFFF"
+    });
+  }
+
+  if (!state.unlocked.chaldean_chart) {
+    items.push({
+      key: "chaldean_chart",
+      className: "card-chaldean-chart",
+      tag: "✦ SACRED SOUND ARCHIVE",
+      tagColor: "#FBBF24",
+      title: "Chaldean Sound Chart",
+      desc: "Ancient Babylonian sound vibration mappings (1–8) with letter-by-letter sound frequency analysis for your name.",
+      price: state.pricing.chaldean_chart_inr,
+      oldPrice: 199,
+      discount: "90% OFF",
+      discountBg: "rgba(245, 158, 11, 0.2)",
+      discountColor: "#FEF3C7",
+      btnText: `Unlock Sound Chart — ₹${state.pricing.chaldean_chart_inr} →`,
+      btnBg: "linear-gradient(135deg, #D97706 0%, #B45309 100%)",
+      btnColor: "#FFFFFF"
+    });
+  }
+
+  // If all are paid, nothing to show!
+  if (items.length === 0) {
+    section.style.display = "none";
+    container.innerHTML = "";
+    return;
+  }
+
+  section.style.display = "block";
+  container.innerHTML = "";
+
+  items.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = `mini-rec-card ${item.className}`;
+    card.innerHTML = `
+      <div>
+        <div class="mini-rec-card-tag" style="color: ${item.tagColor};">${item.tag}</div>
+        <h4 class="mini-rec-card-title">${item.title}</h4>
+        <p class="mini-rec-card-desc">${item.desc}</p>
+      </div>
+      <div>
+        <div class="mini-rec-pricing-strip">
+          <span class="mini-rec-price-main">₹${item.price.toLocaleString("en-IN")}</span>
+          <span class="mini-rec-price-old">₹${item.oldPrice}</span>
+          <span class="mini-rec-price-discount" style="background: ${item.discountBg}; color: ${item.discountColor};">${item.discount}</span>
+        </div>
+        <button type="button" class="btn-mini-rec-action" style="background: ${item.btnBg}; color: ${item.btnColor};" data-target-segment="${item.key}">
+          <span>${item.btnText}</span>
+        </button>
+      </div>
+    `;
+
+    card.querySelector(".btn-mini-rec-action")?.addEventListener("click", () => {
+      const fn = document.getElementById("inputFullName")?.value.trim();
+      const dob = document.getElementById("inputDOB")?.value;
+      if (!fn || !dob) {
+        selectSegment(item.key, true);
+      } else {
+        selectSegment(item.key, false);
+        launchRazorpayPayment(item.key);
+      }
     });
 
     container.appendChild(card);
@@ -2354,3 +2383,60 @@ function initFooterAndLegalModals() {
     userImg.style.display = "block";
   }
 })();
+
+/* ==========================================================================
+   VIDEO SHOWCASE MODAL PLAYER CONTROLLER
+   ========================================================================== */
+function initVideoSection() {
+  const videoModal = document.getElementById("videoModal");
+  const videoBackdrop = document.getElementById("videoModalBackdrop");
+  const btnClose = document.getElementById("btnCloseVideoModal");
+  const videoIframe = document.getElementById("videoModalIframe");
+  const videoTitle = document.getElementById("videoModalTitle");
+  const videoDesc = document.getElementById("videoModalDesc");
+
+  if (!videoModal || !videoIframe) return;
+
+  function openVideoModal(videoId, title, desc) {
+    if (videoTitle && title) videoTitle.textContent = title;
+    if (videoDesc && desc) videoDesc.textContent = desc;
+
+    const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId || "nbCA9lE9xSc")}?autoplay=1&rel=0&modestbranding=1`;
+    videoIframe.src = embedUrl;
+    videoModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeVideoModal() {
+    videoModal.classList.add("hidden");
+    videoIframe.src = "";
+    document.body.style.overflow = "";
+  }
+
+  const triggers = document.querySelectorAll(".video-card-trigger");
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const vidId = trigger.dataset.videoId || "nbCA9lE9xSc";
+      const vidTitle = trigger.dataset.videoTitle || "Chaldean Name Correction Masterclass";
+      const vidDesc = trigger.dataset.videoDesc || "";
+      openVideoModal(vidId, vidTitle, vidDesc);
+    });
+
+    trigger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        trigger.click();
+      }
+    });
+  });
+
+  btnClose?.addEventListener("click", closeVideoModal);
+  videoBackdrop?.addEventListener("click", closeVideoModal);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !videoModal.classList.contains("hidden")) {
+      closeVideoModal();
+    }
+  });
+}
+

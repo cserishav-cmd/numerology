@@ -359,9 +359,22 @@ const GEMSTONES_DATA = [
   }
 ];
 
+// Expose datasets and pricing on window for cross-page compatibility
+window.MULANK_DATA = MULANK_DATA;
+window.GEMSTONES_DATA = GEMSTONES_DATA;
+window.PRICING = PRICING;
+
 // ==========================================================================
-// 3. STORE STATE MANAGEMENT
+// 3. STORE STATE MANAGEMENT & LOCALSTORAGE SYNCHRONIZATION
 // ==========================================================================
+let initialCart = [];
+try {
+  const saved = localStorage.getItem("nf_sacred_cart");
+  if (saved) initialCart = JSON.parse(saved);
+} catch (e) {
+  initialCart = [];
+}
+
 const storeState = {
   currentCategory: "all",
   currentMulank: "all",
@@ -369,8 +382,19 @@ const storeState = {
   minRating: 0,
   searchQuery: "",
   matchedMulank: null,
-  cart: [],
+  cart: initialCart,
   activeProduct: null
+};
+
+window.saveCartToStorage = function() {
+  try {
+    localStorage.setItem("nf_sacred_cart", JSON.stringify(storeState.cart));
+  } catch (e) {}
+};
+
+window.openProductPage = function(productId) {
+  const mulankParam = storeState.matchedMulank ? `&mulank=${storeState.matchedMulank}` : '';
+  window.location.href = `./product.html?id=${encodeURIComponent(productId)}${mulankParam}`;
 };
 
 // ==========================================================================
@@ -695,14 +719,14 @@ function renderProductGrid() {
         </div>
 
         <!-- Image Container with Hover Zoom -->
-        <div class="fk-card-img-wrap" onclick="openGemstoneModal('${item.id}')">
+        <div class="fk-card-img-wrap" onclick="openProductPage('${item.id}')">
           <img src="./${item.image}" alt="${item.name} Sacred Consecrated Crystal Bracelet" class="fk-card-img" loading="lazy" />
         </div>
 
         <!-- Card Content Body -->
         <div class="fk-card-content">
           <div class="fk-card-mulank-tag">✦ ${mulankLabel}</div>
-          <h4 class="fk-card-title" onclick="openGemstoneModal('${item.id}')" title="${item.name} Sacred Energy Bracelet">
+          <h4 class="fk-card-title" onclick="openProductPage('${item.id}')" title="${item.name} Sacred Energy Bracelet">
             ${item.name} Sacred Crystal Energy Bracelet
           </h4>
 
@@ -813,6 +837,7 @@ window.addToCart = function(productId) {
     });
   }
 
+  saveCartToStorage();
   updateCartBadges();
 
   // Open cart drawer with feedback
@@ -832,12 +857,14 @@ window.updateCartQty = function(productId, delta) {
       storeState.cart = storeState.cart.filter(c => c.id !== productId);
     }
   }
+  saveCartToStorage();
   updateCartBadges();
   renderCartItems();
 };
 
 window.removeFromCart = function(productId) {
   storeState.cart = storeState.cart.filter(c => c.id !== productId);
+  saveCartToStorage();
   updateCartBadges();
   renderCartItems();
 };
@@ -1518,45 +1545,10 @@ function openOrderModal(product) {
 }
 
 // ==========================================================================
-// 14. GEMSTONE DEEP-DIVE MODAL
+// 14. GEMSTONE DEEP-DIVE (REDIRECT TO DEDICATED E-COMMERCE PRODUCT PAGE)
 // ==========================================================================
 window.openGemstoneModal = function(gemId) {
-  const gem = GEMSTONES_DATA.find(g => g.id === gemId);
-  if (!gem) return;
-
-  const modal = document.getElementById("gemDetailModal");
-  if (!modal) return;
-
-  document.getElementById("modalGemTitle").textContent = `${gem.name} Energy Bead Bracelet`;
-  document.getElementById("modalGemKeywords").textContent = gem.keywords;
-  document.getElementById("modalGemImg").src = `./${gem.image}`;
-  document.getElementById("modalGemSku").textContent = gem.id;
-
-  const bulletsContainer = document.getElementById("modalGemAssociations");
-  if (bulletsContainer) {
-    bulletsContainer.innerHTML = `
-      <li><strong>Astrological Symbolism:</strong> ${gem.shortDesc}</li>
-      <li><strong>Energy Category:</strong> ${gem.category.toUpperCase()}</li>
-      <li><strong>Ruling Frequency:</strong> Mulank ${gem.relatedMulanks ? gem.relatedMulanks.join(', ') : 'Universal Harmonic'}</li>
-      <li><strong>Consecration:</strong> 100% Vedic Pran Pratishtha Ritual Included with Certificate.</li>
-    `;
-  }
-
-  const idealContainer = document.getElementById("modalGemIdeal");
-  if (idealContainer) {
-    idealContainer.innerHTML = gem.idealFor.map(t => `<span class="ideal-tag">${t}</span>`).join(' ');
-  }
-
-  const buyBtn = document.getElementById("btnModalGemBuy");
-  if (buyBtn) {
-    buyBtn.onclick = () => {
-      closeGemModal();
-      triggerDirectCheckout(gem.id);
-    };
-  }
-
-  modal.classList.add("active");
-  document.body.style.overflow = "hidden";
+  window.openProductPage(gemId);
 };
 
 window.closeGemModal = function() {
@@ -1603,7 +1595,80 @@ function initMobileMenu() {
 }
 
 // ==========================================================================
-// 16. INITIALIZATION ON DOM LOAD
+// 16. FOOTER INTERACTIONS & LEGAL COMPLIANCE MODALS
+// ==========================================================================
+function initFooterAndLegalModals() {
+  const btnTop = document.getElementById("btnBackToTop");
+  btnTop?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  const legalModal = document.getElementById("legalModal");
+  const legalBackdrop = document.getElementById("legalModalBackdrop");
+  const btnClose = document.getElementById("btnCloseLegalModal");
+  const legalTitle = document.getElementById("legalModalTitle");
+  const legalBody = document.getElementById("legalModalBody");
+
+  function closeLegal() {
+    if (legalModal) {
+      legalModal.classList.add("hidden");
+      legalModal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+  }
+
+  btnClose?.addEventListener("click", closeLegal);
+  legalBackdrop?.addEventListener("click", closeLegal);
+
+  const btnPrivacy = document.getElementById("btnOpenPrivacyModal");
+  const btnTerms = document.getElementById("btnOpenTermsModal");
+  const btnRefund = document.getElementById("btnOpenRefundModal");
+
+  btnPrivacy?.addEventListener("click", () => {
+    if (!legalModal || !legalTitle || !legalBody) return;
+    legalTitle.textContent = "✦ Zero-Database Privacy Policy";
+    legalBody.innerHTML = `
+      <p style="margin-bottom:12px;"><strong>Strict Zero-Retention Architecture:</strong> At Numerology Fortune, your sacred personal details (Full Name, Date of Birth, Gender) are processed in real-time RAM memory solely during your active computation session.</p>
+      <p style="margin-bottom:12px;"><strong>No Data Resale or Profiling:</strong> We do NOT maintain persistent user profiles, databases of birth records, or tracking cookies for third-party advertising. Once your session concludes and your dossier is emailed (if requested), your data leaves our computational memory.</p>
+      <p style="margin-bottom:12px;"><strong>Payment Security:</strong> All payment transactions are encrypted and processed directly via Razorpay's PCI-DSS compliant infrastructure. Numerology Fortune never touches, views, or stores your card, UPI, or banking credentials.</p>
+      <p style="margin-bottom:0;">For questions regarding our privacy protocol, contact: <a href="mailto:support@numerologyfortune.com" style="color:#D4AF37;">support@numerologyfortune.com</a></p>
+    `;
+    legalModal.classList.remove("hidden");
+    legalModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+  });
+
+  btnTerms?.addEventListener("click", () => {
+    if (!legalModal || !legalTitle || !legalBody) return;
+    legalTitle.textContent = "✦ Terms of Service & Guidance";
+    legalBody.innerHTML = `
+      <p style="margin-bottom:12px;"><strong>1. Metaphysical Nature:</strong> Numerology Fortune provides ancient Chaldean numerical calculation tools for personal self-discovery, spiritual harmony, and motivation. By using this service, you acknowledge that numerological readings do not substitute for professional legal, medical, or financial advice.</p>
+      <p style="margin-bottom:12px;"><strong>2. Algorithmic Precision:</strong> Name vibrations, compound root values, and Driver/Conductor harmonies are calculated strictly adhering to authentic ancient Chaldean mathematical tables and the 9×9 symmetric matrix.</p>
+      <p style="margin-bottom:12px;"><strong>3. Consecrated Sacred Products:</strong> All gemstone crystal bracelets are 100% natural and consecrated via authentic Vedic rituals. Delivery across India is insured and tracked.</p>
+      <p style="margin-bottom:0;">Governed under applicable digital service and fair-use trade regulations.</p>
+    `;
+    legalModal.classList.remove("hidden");
+    legalModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+  });
+
+  btnRefund?.addEventListener("click", () => {
+    if (!legalModal || !legalTitle || !legalBody) return;
+    legalTitle.textContent = "✦ Cancellation & Refund Policy";
+    legalBody.innerHTML = `
+      <p style="margin-bottom:12px;"><strong>Instant Delivery Service:</strong> Because our Chaldean algorithmic engine computes and generates personalized name vibrational dossiers instantly upon payment, report orders cannot be cancelled once generation has completed.</p>
+      <p style="margin-bottom:12px;"><strong>Sacred Gemstones Guarantee:</strong> If a gemstone arrives damaged during insured transit, contact our WhatsApp Concierge (+91 98363 94217) within 48 hours with unboxing photos for an immediate free consecrated replacement.</p>
+      <p style="margin-bottom:12px;"><strong>Transaction Failures & Duplicate Debits:</strong> In the event of a network disruption where your account is debited but the system fails to display or email your confirmation, an automatic refund is processed to your original payment method within 5–7 business days.</p>
+      <p style="margin-bottom:0;">For assistance with any transaction, write to us with your Payment ID at: <a href="mailto:support@numerologyfortune.com" style="color:#D4AF37;">support@numerologyfortune.com</a></p>
+    `;
+    legalModal.classList.remove("hidden");
+    legalModal.classList.add("active");
+    document.body.style.overflow = "hidden";
+  });
+}
+
+// ==========================================================================
+// 17. INITIALIZATION ON DOM LOAD
 // ==========================================================================
 document.addEventListener("DOMContentLoaded", () => {
   typewriterInstance = new TypewriterEngine("typewriterText", ".typewriter-cursor");
@@ -1617,7 +1682,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initCheckoutModal();
   initFAQAccordion();
   initMobileMenu();
+  initFooterAndLegalModals();
 
   renderProductGrid();
   handleUrlParameters();
+  updateCartBadges();
 });

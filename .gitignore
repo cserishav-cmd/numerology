@@ -26,6 +26,14 @@ __pycache__/
 .playwright-mcp/
 trash/
 *.zip
+scratch/
+Shop/index1.html
+*-old.*
+static/icons.txt
+
+# Dev screenshots & temporary media in root
+/*.png
+/*.mp4
 
 # OS generated
 .DS_Store

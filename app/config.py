@@ -67,20 +67,20 @@ class Settings:
     )
 
     # Tier 2: 9x9 Driver-Conductor Matrix Table
-    DC_MATRIX_PRICE_INR: int = int(get_env_val("DC_MATRIX_PRICE_INR", default="199"))
+    DC_MATRIX_PRICE_INR: int = int(get_env_val("DC_MATRIX_PRICE_INR", default="19"))
     DC_MATRIX_PRICE_PAISE: int = int(
         get_env_val(
             "DC_MATRIX_PRICE_PAISE",
-            default=str(int(get_env_val("DC_MATRIX_PRICE_INR", default="199")) * 100)
+            default=str(int(get_env_val("DC_MATRIX_PRICE_INR", default="19")) * 100)
         )
     )
 
     # Tier 3: Chaldean Alphabet Chart & Vibration Archive
-    CHALDEAN_CHART_PRICE_INR: int = int(get_env_val("CHALDEAN_CHART_PRICE_INR", default="199"))
+    CHALDEAN_CHART_PRICE_INR: int = int(get_env_val("CHALDEAN_CHART_PRICE_INR", default="19"))
     CHALDEAN_CHART_PRICE_PAISE: int = int(
         get_env_val(
             "CHALDEAN_CHART_PRICE_PAISE",
-            default=str(int(get_env_val("CHALDEAN_CHART_PRICE_INR", default="199")) * 100)
+            default=str(int(get_env_val("CHALDEAN_CHART_PRICE_INR", default="19")) * 100)
         )
     )
 

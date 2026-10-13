@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /service
+Allow: /shop/
+Disallow: /api/
+
+Sitemap: https://numerologyfortune.com/sitemap.xml

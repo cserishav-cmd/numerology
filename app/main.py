@@ -59,6 +59,20 @@ async def serve_service():
         return FileResponse(service_file)
     return {"message": "Service page loading..."}
 
+@app.get("/robots.txt")
+async def serve_robots():
+    robots_file = STATIC_DIR / "robots.txt"
+    if robots_file.exists():
+        return FileResponse(robots_file, media_type="text/plain")
+    return {"message": "User-agent: *\nAllow: /"}
+
+@app.get("/sitemap.xml")
+async def serve_sitemap():
+    sitemap_file = STATIC_DIR / "sitemap.xml"
+    if sitemap_file.exists():
+        return FileResponse(sitemap_file, media_type="application/xml")
+    return {"message": "Sitemap loading..."}
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("app.main:app", host=settings.HOST, port=settings.PORT, reload=True)
