@@ -4,4 +4,4 @@ Allow: /service
 Allow: /shop/
 Disallow: /api/
 
-Sitemap: https://numerologyfortune.com/sitemap.xml
+Sitemap: https://numerologyofortune.com/sitemap.xml
