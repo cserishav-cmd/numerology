@@ -12,7 +12,7 @@
  */
 
 // Target Merchant WhatsApp Number
-const WHATSAPP_MERCHANT_NUMBER = "919836394217";
+let WHATSAPP_MERCHANT_NUMBER = "919836394217";
 
 // Pricing Configuration
 const PRICING = {
@@ -1347,7 +1347,7 @@ function initCheckoutModal() {
         wrist_size: wristSize,
         mulank: String(mulankNum),
         stones: stonesIncluded,
-        amount: 149900 // in paise
+        amount: PRICING.offerPrice * 100 // in paise
       };
 
       const createRes = await fetch("/api/shop/create-order", {
@@ -1410,7 +1410,7 @@ function initCheckoutModal() {
               wrist_size: wristSize,
               mulank: String(mulankNum),
               stones: stonesIncluded,
-              amount: 1499
+              amount: PRICING.offerPrice
             };
 
             await fetch("/api/shop/verify-payment", {
@@ -1670,7 +1670,19 @@ function initFooterAndLegalModals() {
 // ==========================================================================
 // 17. INITIALIZATION ON DOM LOAD
 // ==========================================================================
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const cfgRes = await fetch("/api/config");
+    if (cfgRes.ok) {
+      const cfg = (await cfgRes.json()).data || {};
+      if (cfg.gemstone_price_inr) {
+        PRICING.offerPrice = cfg.gemstone_price_inr;
+        PRICING.discount = Math.max(0, PRICING.originalPrice - PRICING.offerPrice);
+      }
+      if (cfg.support_whatsapp) WHATSAPP_MERCHANT_NUMBER = cfg.support_whatsapp;
+    }
+  } catch (_) {}
+
   typewriterInstance = new TypewriterEngine("typewriterText", ".typewriter-cursor");
   typewriterInstance.startLoop();
 

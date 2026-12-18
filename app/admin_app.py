@@ -32,6 +32,8 @@ ALLOWED_ENV_KEYS: List[Dict[str, object]] = [
     {"key": "DC_MATRIX_PRICE_PAISE", "label": "9×9 Matrix Price (Paise)", "secret": False, "group": "Pricing", "type": "number", "hint": "1 INR = 100 paise."},
     {"key": "CHALDEAN_CHART_PRICE_INR", "label": "Chaldean Sound Chart (INR ₹)", "secret": False, "group": "Pricing", "type": "number", "hint": "Tier 3 chart package price in INR."},
     {"key": "CHALDEAN_CHART_PRICE_PAISE", "label": "Chaldean Chart Price (Paise)", "secret": False, "group": "Pricing", "type": "number", "hint": "1 INR = 100 paise."},
+    {"key": "GEMSTONE_PRICE_INR", "label": "Sacred Gemstone Bracelet (INR ₹)", "secret": False, "group": "Pricing", "type": "number", "hint": "Shop bracelet price per unit in INR (auto-syncs paise)."},
+    {"key": "GEMSTONE_PRICE_PAISE", "label": "Gemstone Bracelet Price (Paise)", "secret": False, "group": "Pricing", "type": "number", "hint": "1 INR = 100 paise (auto-calculated from INR)."},
     {"key": "HARMONIZATION_PRICE_INR", "label": "Legacy Harmonization Alias (INR ₹)", "secret": False, "group": "Pricing", "type": "number", "hint": "Backward-compatibility alias for CHECK_NAME_PRICE_INR."},
     {"key": "HARMONIZATION_PRICE_PAISE", "label": "Legacy Harmonization Alias (Paise)", "secret": False, "group": "Pricing", "type": "number", "hint": "Backward-compatibility alias for CHECK_NAME_PRICE_PAISE."},
     {"key": "MATRIX_CHART_PRICE_INR", "label": "Legacy Matrix Combo Alias (INR ₹)", "secret": False, "group": "Pricing", "type": "number", "hint": "Backward-compatibility alias for DC_MATRIX_PRICE_INR."},
@@ -43,6 +45,8 @@ ALLOWED_ENV_KEYS: List[Dict[str, object]] = [
     {"key": "SMTP_USER", "label": "SMTP Login Email / Username", "secret": False, "group": "Email / SMTP", "type": "text", "hint": "Gmail or workspace email used for SMTP auth"},
     {"key": "SMTP_PASSWORD", "label": "SMTP App Password", "secret": True, "group": "Email / SMTP", "type": "password", "hint": "16-character Gmail App Password (leave blank to keep current)"},
     {"key": "MAIL_FROM", "label": "Sender Display Email (MAIL_FROM)", "secret": False, "group": "Email / SMTP", "type": "text", "hint": "From address shown on customer dossiers & receipts"},
+    {"key": "SUPPORT_EMAIL", "label": "Customer Support Email", "secret": False, "group": "Email / SMTP", "type": "text", "hint": "Support email shown on website & shop"},
+    {"key": "SUPPORT_WHATSAPP", "label": "Support WhatsApp Number (with country code)", "secret": False, "group": "Email / SMTP", "type": "text", "hint": "e.g. 919836394217"},
 
     # Payments (Razorpay)
     {"key": "RAZORPAY_KEY_ID", "label": "Razorpay Key ID", "secret": False, "group": "Payments", "type": "text", "hint": "Starts with rzp_live_ (production) or rzp_test_ (sandbox)"},
@@ -266,7 +270,7 @@ async def get_env_settings(user: str = Depends(require_admin)):
     items = []
     for meta in ALLOWED_ENV_KEYS:
         key = str(meta["key"])
-        raw = str(env_vals.get(key) or "")
+        raw = env_vals.get(key) or ""
         is_secret = bool(meta["secret"])
         items.append({
             "key": key,

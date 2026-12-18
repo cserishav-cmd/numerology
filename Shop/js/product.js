@@ -5,7 +5,7 @@
  */
 
 // Target Merchant WhatsApp Number
-const WHATSAPP_MERCHANT_NUMBER = "919836394217";
+let WHATSAPP_MERCHANT_NUMBER = "919836394217";
 
 const PRICING = {
   originalPrice: 2500,
@@ -1297,7 +1297,19 @@ function initPincodeChecker() {
 // ==========================================================================
 // 15. INITIALIZE ON DOM LOAD
 // ==========================================================================
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    const cfgRes = await fetch("/api/config");
+    if (cfgRes.ok) {
+      const cfg = (await cfgRes.json()).data || {};
+      if (cfg.gemstone_price_inr) {
+        PRICING.offerPrice = cfg.gemstone_price_inr;
+        PRICING.discount = Math.max(0, PRICING.originalPrice - PRICING.offerPrice);
+      }
+      if (cfg.support_whatsapp) WHATSAPP_MERCHANT_NUMBER = cfg.support_whatsapp;
+    }
+  } catch (_) {}
+
   renderProductPage();
   initGalleryThumbnails();
   initTabs();

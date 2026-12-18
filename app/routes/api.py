@@ -354,6 +354,10 @@ async def api_get_public_config():
             "dc_matrix_price_paise": settings.DC_MATRIX_PRICE_PAISE,
             "chaldean_chart_price_inr": settings.CHALDEAN_CHART_PRICE_INR,
             "chaldean_chart_price_paise": settings.CHALDEAN_CHART_PRICE_PAISE,
+            "gemstone_price_inr": settings.GEMSTONE_PRICE_INR,
+            "gemstone_price_paise": settings.GEMSTONE_PRICE_PAISE,
+            "support_whatsapp": settings.SUPPORT_WHATSAPP,
+            "support_email": settings.SUPPORT_EMAIL,
             # Legacy compatibility
             "harmonization_price_inr": settings.CHECK_NAME_PRICE_INR,
             "harmonization_price_paise": settings.CHECK_NAME_PRICE_PAISE,
@@ -409,11 +413,11 @@ class ShopVerifyPaymentRequest(BaseModel):
 @router.post("/shop/create-order")
 async def api_shop_create_order(req: ShopCreateOrderRequest):
     """
-    Creates a new Razorpay order for the Sacred Gemstone Bracelet (Flat ₹1,499 / 149900 paise per unit).
-    Computes amount strictly on the server and embeds order notes.
+    Creates a new Razorpay order for the Sacred Gemstone Bracelet.
+    Computes amount strictly on the server from settings.GEMSTONE_PRICE_PAISE.
     """
     try:
-        amount_paise = req.quantity * 149900
+        amount_paise = req.quantity * settings.GEMSTONE_PRICE_PAISE
         notes = {
             "product_name": req.product_name,
             "product_id": req.product_id,
@@ -468,8 +472,8 @@ async def api_shop_verify_payment(req: ShopVerifyPaymentRequest):
             )
             raise HTTPException(status_code=400, detail="Invalid payment signature. Verification failed.")
 
-        expected_amount_paise = req.quantity * 149900
-        expected_amount_inr = req.quantity * 1499
+        expected_amount_paise = req.quantity * settings.GEMSTONE_PRICE_PAISE
+        expected_amount_inr = req.quantity * settings.GEMSTONE_PRICE_INR
         created_order = get_created_order(req.razorpay_order_id)
         if created_order and created_order.get("amount_paise") != expected_amount_paise:
             raise HTTPException(

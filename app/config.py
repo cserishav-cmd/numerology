@@ -90,6 +90,19 @@ class Settings:
     MATRIX_CHART_PRICE_INR: int = DC_MATRIX_PRICE_INR
     MATRIX_CHART_PRICE_PAISE: int = DC_MATRIX_PRICE_PAISE
 
+    # Tier 4: Sacred Gemstone Bracelet Store Pricing
+    GEMSTONE_PRICE_INR: int = int(get_env_val("GEMSTONE_PRICE_INR", default="1499"))
+    GEMSTONE_PRICE_PAISE: int = int(
+        get_env_val(
+            "GEMSTONE_PRICE_PAISE",
+            default=str(int(get_env_val("GEMSTONE_PRICE_INR", default="1499")) * 100),
+        )
+    )
+
+    # Support Contact Info
+    SUPPORT_WHATSAPP: str = get_env_val("SUPPORT_WHATSAPP", default="919836394217").strip()
+    SUPPORT_EMAIL: str = get_env_val("SUPPORT_EMAIL", default="support@numerologyofortune.com").strip()
+
 
     # SMTP Configuration (Configured via .env; never hardcode credentials)
     SMTP_HOST: str = get_env_val("SMTP_HOST", default="smtp.gmail.com")
