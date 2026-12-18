@@ -11,6 +11,7 @@ from app.services.payment import (
     verify_razorpay_signature,
     record_verified_payment,
     is_payment_verified,
+    get_created_order,
 )
 from app.services.email_service import (
     send_numerology_report_email,
@@ -227,10 +228,15 @@ async def api_verify_payment(req: VerifyPaymentRequest):
 
 @router.post("/payment/send-email")
 async def api_send_email_dossier(req: SendEmailRequest):
+    if not req.payment_id or not is_payment_verified(req.payment_id):
+        raise HTTPException(
+            status_code=403,
+            detail="Verified payment is required to dispatch dossier email.",
+        )
     try:
         product_type = req.product_type or "check_name"
         amount_paise, amount_inr, subject = resolve_product_details(product_type)
-        actual_amount = req.amount or amount_inr
+        actual_amount = amount_inr
         
         analysis_data = req.analysis_data
         if not analysis_data and req.name and req.dob:
@@ -286,6 +292,11 @@ async def api_check_suitability(req: CheckSuitabilityRequest):
 
 @router.post("/variants")
 async def api_generate_variants(req: GenerateVariantsRequest):
+    if not req.payment_id or not is_payment_verified(req.payment_id):
+        raise HTTPException(
+            status_code=403,
+            detail="Verified payment is required to generate personalized name variants.",
+        )
     try:
         result = await generate_and_rank_variants(
             original_name=req.name,
@@ -370,7 +381,8 @@ class ShopCreateOrderRequest(BaseModel):
     wrist_size: Optional[str] = Field("Standard Free Size (7 to 7.5 inches)", description="Wrist size")
     mulank: Optional[str] = Field(None, description="Mulank number")
     stones: Optional[str] = Field(None, description="Gemstones included")
-    amount: Optional[int] = Field(149900, description="Amount in paise (default ₹1,499)")
+    quantity: int = Field(1, ge=1, le=20, description="Item quantity")
+    amount: Optional[int] = Field(149900, description="Ignored; computed server-side")
 
 
 class ShopVerifyPaymentRequest(BaseModel):
@@ -390,20 +402,22 @@ class ShopVerifyPaymentRequest(BaseModel):
     wrist_size: Optional[str] = Field("Standard Free Size (7 to 7.5 inches)", description="Wrist size")
     mulank: Optional[str] = Field(None, description="Mulank number")
     stones: Optional[str] = Field(None, description="Gemstones included")
-    amount: Optional[int] = Field(1499, description="Amount paid in INR")
+    quantity: int = Field(1, ge=1, le=20, description="Item quantity")
+    amount: Optional[int] = Field(1499, description="Ignored; computed server-side")
 
 
 @router.post("/shop/create-order")
 async def api_shop_create_order(req: ShopCreateOrderRequest):
     """
-    Creates a new Razorpay order for the Sacred Gemstone Bracelet (Flat ₹1,499 / 149900 paise).
-    Embeds customer, shipping address, and product details in order notes.
+    Creates a new Razorpay order for the Sacred Gemstone Bracelet (Flat ₹1,499 / 149900 paise per unit).
+    Computes amount strictly on the server and embeds order notes.
     """
     try:
-        amount_paise = req.amount or 149900
+        amount_paise = req.quantity * 149900
         notes = {
             "product_name": req.product_name,
             "product_id": req.product_id,
+            "quantity": str(req.quantity),
             "customer_name": req.name,
             "phone": req.phone,
             "email": req.email,
@@ -418,6 +432,7 @@ async def api_shop_create_order(req: ShopCreateOrderRequest):
             amount_in_paise=amount_paise,
             currency="INR",
             notes=notes,
+            product_type="gemstone_bracelet",
         )
 
         return {
@@ -453,6 +468,15 @@ async def api_shop_verify_payment(req: ShopVerifyPaymentRequest):
             )
             raise HTTPException(status_code=400, detail="Invalid payment signature. Verification failed.")
 
+        expected_amount_paise = req.quantity * 149900
+        expected_amount_inr = req.quantity * 1499
+        created_order = get_created_order(req.razorpay_order_id)
+        if created_order and created_order.get("amount_paise") != expected_amount_paise:
+            raise HTTPException(
+                status_code=400,
+                detail="Order amount mismatch detected.",
+            )
+
         # Record verified transaction
         record_verified_payment(
             order_id=req.razorpay_order_id,
@@ -463,8 +487,11 @@ async def api_shop_verify_payment(req: ShopVerifyPaymentRequest):
                 "phone": req.phone,
                 "product_id": req.product_id,
                 "product_name": req.product_name,
-                "amount": req.amount or 1499,
+                "quantity": req.quantity,
+                "amount": expected_amount_inr,
             },
+            amount_paise=expected_amount_paise,
+            product_type="gemstone_bracelet",
         )
 
         # Dispatch automated confirmation receipt email
@@ -487,7 +514,7 @@ async def api_shop_verify_payment(req: ShopVerifyPaymentRequest):
                     wrist_size=req.wrist_size or "Standard Free Size (7 to 7.5 inches)",
                     order_id=req.razorpay_order_id,
                     payment_id=req.razorpay_payment_id,
-                    amount_paid=req.amount or 1499,
+                    amount_paid=expected_amount_inr,
                 )
             except Exception as mail_err:
                 logger.error("Failed to send gemstone confirmation email: %s", mail_err)
@@ -498,7 +525,7 @@ async def api_shop_verify_payment(req: ShopVerifyPaymentRequest):
             "data": {
                 "order_id": req.razorpay_order_id,
                 "payment_id": req.razorpay_payment_id,
-                "amount": req.amount or 1499,
+                "amount": expected_amount_inr,
                 "email_sent": email_sent,
                 "status": "paid",
             },

@@ -35,6 +35,10 @@ static/icons.txt
 /*.png
 /*.mp4
 
+# Local SQLite databases
+*.db
+*.sqlite3
+
 # OS generated
 .DS_Store
 Thumbs.db

@@ -91,16 +91,29 @@ class Settings:
     MATRIX_CHART_PRICE_PAISE: int = DC_MATRIX_PRICE_PAISE
 
 
-    # SMTP Configuration (Change anytime in .env on VPS; supports aliases like 'samtp pass' or 'mail from')
+    # SMTP Configuration (Configured via .env; never hardcode credentials)
     SMTP_HOST: str = get_env_val("SMTP_HOST", default="smtp.gmail.com")
     SMTP_PORT: int = int(get_env_val("SMTP_PORT", default="587"))
-    SMTP_USER: str = get_env_val("SMTP_USER", "mail from", default="support.navyavastulife@gmail.com")
+    SMTP_USER: str = get_env_val("SMTP_USER", "mail from", default="")
     SMTP_PASSWORD: str = get_env_val(
-        "SMTP_PASSWORD", "samtp pass", "smtp_pass", "samtp_pass", default="jjfc siyb cekf bhod"
+        "SMTP_PASSWORD", "samtp pass", "smtp_pass", "samtp_pass", default=""
     ).replace(" ", "")
     MAIL_FROM: str = get_env_val(
-        "MAIL_FROM", "mail from", "mail_from", default="support.navyavastulife@gmail.com"
+        "MAIL_FROM", "mail from", "mail_from", default=""
     ).strip()
+
+    CORS_ORIGINS: list[str] = [
+        origin.strip()
+        for origin in get_env_val(
+            "CORS_ORIGINS",
+            default=(
+                "https://numerologyofortune.com,https://www.numerologyofortune.com"
+                if get_env_val("APP_ENV", default="development").lower() == "production"
+                else "https://numerologyofortune.com,https://www.numerologyofortune.com,http://localhost:3000,http://127.0.0.1:3000"
+            ),
+        ).split(",")
+        if origin.strip()
+    ]
 
     DATA_DIR: Path = BASE_DIR / "app" / "data"
 

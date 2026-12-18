@@ -1149,7 +1149,7 @@ function initCheckoutModal() {
         wrist_size: wristSize,
         mulank: currentProduct.relatedMulanks ? String(currentProduct.relatedMulanks[0]) : "Universal",
         stones: currentProduct.name,
-        amount: PRICING.offerPrice * currentQuantity * 100 // in paise
+        quantity: currentQuantity
       };
 
       const createRes = await fetch("/api/shop/create-order", {
@@ -1210,7 +1210,7 @@ function initCheckoutModal() {
               wrist_size: wristSize,
               mulank: currentProduct.relatedMulanks ? String(currentProduct.relatedMulanks[0]) : "Universal",
               stones: currentProduct.name,
-              amount: PRICING.offerPrice * currentQuantity
+              quantity: currentQuantity
             };
 
             await fetch("/api/shop/verify-payment", {

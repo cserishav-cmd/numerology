@@ -27,11 +27,19 @@ _MAX_RETRIES = 1
 _RETRY_DELAY = 1.0
 
 
+def _sanitize_name_for_prompt(name: str) -> str:
+    """Sanitize user-supplied name before embedding into LLM prompt."""
+    cleaned = re.sub(r"[^A-Za-z\s'\-.]", "", (name or "").strip())
+    cleaned = re.sub(r"\s+", " ", cleaned)
+    return cleaned[:80]
+
+
 def _build_strict_prompt(name: str, target_root_number: Optional[Any] = None) -> str:
-    target_str = str(target_root_number) if target_root_number is not None else "Any auspicious root"
+    safe_name = _sanitize_name_for_prompt(name)
+    target_str = str(int(target_root_number)) if isinstance(target_root_number, int) or (isinstance(target_root_number, str) and target_root_number.isdigit()) else "Any auspicious root"
 
     return f"""You are a strict phonetic name spelling variant generator.
-Given the original name '{name}', generate 5 to 8 natural English phonetic spelling or transliteration variants.
+Given the original name '{safe_name}', generate 5 to 8 natural English phonetic spelling or transliteration variants.
 
 STRICT RULES:
 1. Preserve exact pronunciation, identity, and word count.

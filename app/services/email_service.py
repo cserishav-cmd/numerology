@@ -1,5 +1,6 @@
 import asyncio
 from datetime import datetime
+from html import escape as html_escape
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import logging
@@ -64,7 +65,9 @@ def generate_email_html(
       Includes Name Suggestions + Core Vibrational Pillars + Planetary Harmony.
     """
     date_str = datetime.now().strftime("%B %d, %Y - %I:%M %p")
-    pay_id = payment_info.get("payment_id", "N/A") if payment_info else "N/A"
+    pay_id = html_escape(str(payment_info.get("payment_id", "N/A"))) if payment_info else "N/A"
+    name = html_escape(str(name or ""))
+    gender = html_escape(str(gender or ""))
     is_matrix = report_type in ("dc_matrix", "matrix")
     is_chart = report_type in ("chaldean_chart", "chart")
     is_legacy_combo = report_type == "matrix_chart"
@@ -170,7 +173,7 @@ def generate_email_html(
                     <tr>
                       <td align="left">
                         <span style="font-family: 'Georgia', serif; font-size: 18px; font-weight: bold; color: #f5c542; letter-spacing: 1px;">
-                          {idx}. {item.get('name', '')}
+                          {idx}. {html_escape(str(item.get('name', '')))}
                         </span>
                       </td>
                       <td align="right">
@@ -179,10 +182,10 @@ def generate_email_html(
                     </tr>
                   </table>
                   <div style="font-size: 13px; color: #e2d9c8; margin-bottom: 8px;">
-                    <strong>Chaldean Vibration:</strong> Compound {item.get('compound_number', '')} &rarr; Root <strong style="color: #f5c542;">{item.get('root_number', '')}</strong>
+                    <strong>Chaldean Vibration:</strong> Compound {html_escape(str(item.get('compound_number', '')))} &rarr; Root <strong style="color: #f5c542;">{html_escape(str(item.get('root_number', '')))}</strong>
                   </div>
                   <div style="font-size: 13px; color: #b8af9e; line-height: 1.5;">
-                    {item.get('reason', '')}
+                    {html_escape(str(item.get('reason', '')))}
                   </div>
                 </div>
                 """
@@ -570,7 +573,21 @@ def generate_gemstone_order_email_html(
     for sacred gemstone bracelet purchases.
     """
     date_str = datetime.now().strftime("%B %d, %Y - %I:%M %p IST")
-    clean_name = customer_name.strip() if customer_name else "Honored Seeker"
+    clean_name = html_escape(customer_name.strip()) if customer_name else "Honored Seeker"
+    phone = html_escape(str(phone or ""))
+    email = html_escape(str(email or ""))
+    address = html_escape(str(address or ""))
+    city = html_escape(str(city or ""))
+    state = html_escape(str(state or ""))
+    pincode = html_escape(str(pincode or ""))
+    product_name = html_escape(str(product_name or ""))
+    product_id = html_escape(str(product_id or ""))
+    gemstones = html_escape(str(gemstones or ""))
+    mulank = html_escape(str(mulank or ""))
+    dob = html_escape(str(dob or ""))
+    wrist_size = html_escape(str(wrist_size or ""))
+    order_id = html_escape(str(order_id or ""))
+    payment_id = html_escape(str(payment_id or ""))
     
     return f"""<!DOCTYPE html>
 <html lang="en">

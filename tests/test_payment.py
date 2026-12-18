@@ -186,4 +186,43 @@ def test_birth_vibrations_calculation_for_user_dob():
     assert "6" in html
 
 
+def test_security_controls_enforced(monkeypatch):
+    # 1. Mock signature rejected in production
+    monkeypatch.setattr(settings, "APP_ENV", "production")
+    assert verify_razorpay_signature("order_1", "pay_mock_123", "mock_test_signature") is False
+
+    # 2. /api/variants requires verified payment
+    res_var = client.post("/api/variants", json={
+        "name": "Arjun Sharma",
+        "dob": "1992-05-14",
+        "payment_id": "unverified_pay_123"
+    })
+    assert res_var.status_code == 403
+
+    # 3. /api/payment/send-email requires verified payment
+    res_mail = client.post("/api/payment/send-email", json={
+        "email": "test@example.com",
+        "name": "Arjun Sharma",
+        "payment_id": "unverified_pay_123"
+    })
+    assert res_mail.status_code == 403
+
+    # 4. /api/shop/create-order ignores client-tampered amount and computes server-side
+    res_shop = client.post("/api/shop/create-order", json={
+        "product_name": "Pyrite Bracelet",
+        "product_id": "GEM-PYR-16",
+        "name": "Arjun Sharma",
+        "phone": "9999999999",
+        "email": "test@example.com",
+        "address": "123 Street",
+        "city": "Kolkata",
+        "pincode": "700001",
+        "quantity": 1,
+        "amount": 100
+    })
+    assert res_shop.status_code == 200
+    assert res_shop.json()["data"]["amount"] == 149900
+
+
+
 
