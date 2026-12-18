@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Control Panel — Numerology O Fortune</title>
+  <style>
+    :root {
+      --bg: #0b0907;
+      --card: #15120e;
+      --border: rgba(212, 175, 55, 0.35);
+      --gold: #d4af37;
+      --gold-bright: #f5d061;
+      --text: #f5f0e7;
+      --muted: #9e9686;
+      --ok: #34d399;
+      --err: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1f1910 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 18px 60px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .brand { font-size: 20px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.5px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px; margin-bottom: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+    .login-card { max-width: 420px; margin: 80px auto; }
+    h2 { margin: 0 0 16px; font-size: 18px; color: var(--gold-bright); }
+    .group-title {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px;
+      color: var(--gold); margin: 0 0 14px; font-weight: 700;
+    }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; color: #e2d9c8; margin-bottom: 6px; font-weight: 500; }
+    .key-tag { font-family: monospace; font-size: 11px; color: var(--muted); margin-left: 6px; }
+    input[type="text"], input[type="password"] {
+      width: 100%; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.25); background: #0d0b08;
+      color: var(--text); font-size: 14px; outline: none;
+    }
+    input:focus { border-color: var(--gold-bright); }
+    .btn {
+      background: linear-gradient(135deg, #d4af37, #f5d061);
+      color: #14110e; font-weight: 700; border: none; border-radius: 10px;
+      padding: 11px 20px; font-size: 14px; cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-ghost {
+      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;
+    }
+    .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .status { font-size: 13px; margin-top: 12px; min-height: 18px; }
+    .status.ok { color: var(--ok); }
+    .status.err { color: var(--err); }
+    .hidden { display: none; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #e2d9c8; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="loginView" class="card login-card">
+      <h2>✦ Admin Login</h2>
+      <p class="sub" style="margin-bottom:18px;">Sign in to manage Numerology O Fortune environment settings.</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" type="text" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" autocomplete="current-password" required />
+        </div>
+        <button class="btn" type="submit" style="width:100%;">Sign In</button>
+        <div id="loginStatus" class="status"></div>
+      </form>
+    </div>
+
+    <div id="dashView" class="hidden">
+      <div class="topbar">
+        <div>
+          <div class="brand">✦ Numerology O Fortune — Admin</div>
+          <div class="sub">Environment &amp; Runtime Configuration (`.env`)</div>
+        </div>
+        <button id="logoutBtn" class="btn-ghost" type="button">Log Out</button>
+      </div>
+
+      <form id="envForm">
+        <div id="groupsContainer"></div>
+        <div class="card">
+          <div class="actions">
+            <label class="check-row" style="margin:0;">
+              <input id="restartToggle" type="checkbox" checked />
+              Restart live server (`numerology.service`) after saving
+            </label>
+            <button id="saveBtn" class="btn" type="submit">Save &amp; Apply Changes</button>
+          </div>
+          <div id="saveStatus" class="status"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const loginView = document.getElementById("loginView");
+    const dashView = document.getElementById("dashView");
+    const loginStatus = document.getElementById("loginStatus");
+    const saveStatus = document.getElementById("saveStatus");
+    const groupsContainer = document.getElementById("groupsContainer");
+
+    async function checkSession() {
+      const res = await fetch("/api/admin/me");
+      if (res.ok) {
+        loginView.classList.add("hidden");
+        dashView.classList.remove("hidden");
+        await loadEnv();
+      } else {
+        dashView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+    }
+
+    async function loadEnv() {
+      const res = await fetch("/api/admin/env");
+      if (!res.ok) return;
+      const data = await res.json();
+      const grouped = {};
+      for (const item of data.items) {
+        if (!grouped[item.group]) grouped[item.group] = [];
+        grouped[item.group].push(item);
+      }
+      groupsContainer.innerHTML = "";
+      for (const [group, items] of Object.entries(grouped)) {
+        const card = document.createElement("div");
+        card.className = "card";
+        const title = document.createElement("div");
+        title.className = "group-title";
+        title.textContent = group;
+        card.appendChild(title);
+
+        for (const item of items) {
+          const field = document.createElement("div");
+          field.className = "field";
+          const lbl = document.createElement("label");
+          lbl.textContent = item.label;
+          const tag = document.createElement("span");
+          tag.className = "key-tag";
+          tag.textContent = item.key;
+          lbl.appendChild(tag);
+
+          const inp = document.createElement("input");
+          inp.type = item.secret ? "password" : "text";
+          inp.name = item.key;
+          inp.dataset.secret = item.secret ? "1" : "0";
+          if (item.secret) {
+            inp.placeholder = item.is_set ? `Configured (${item.value}) — leave blank to keep` : "Not set";
+          } else {
+            inp.value = item.value || "";
+          }
+          field.appendChild(lbl);
+          field.appendChild(inp);
+          card.appendChild(field);
+        }
+        groupsContainer.appendChild(card);
+      }
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginStatus.textContent = "Signing in...";
+      loginStatus.className = "status";
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("loginUser").value,
+          password: document.getElementById("loginPass").value,
+        }),
+      });
+      if (res.ok) {
+        loginStatus.textContent = "";
+        await checkSession();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        loginStatus.textContent = err.detail || "Login failed.";
+        loginStatus.className = "status err";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await fetch("/api/admin/logout", { method: "POST" });
+      await checkSession();
+    });
+
+    document.getElementById("envForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const saveBtn = document.getElementById("saveBtn");
+      saveBtn.disabled = true;
+      saveStatus.textContent = "Saving...";
+      saveStatus.className = "status";
+      const values = {};
+      groupsContainer.querySelectorAll("input").forEach((inp) => {
+        if (inp.dataset.secret === "1" && !inp.value.trim()) return;
+        values[inp.name] = inp.value.trim();
+      });
+      const res = await fetch("/api/admin/env", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          values,
+          restart_service: document.getElementById("restartToggle").checked,
+        }),
+      });
+      saveBtn.disabled = false;
+      if (res.ok) {
+        const data = await res.json();
+        saveStatus.textContent = "✓ " + data.message;
+        saveStatus.className = "status ok";
+        await loadEnv();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        saveStatus.textContent = err.detail || "Failed to save.";
+        saveStatus.className = "status err";
+      }
+    });
+
+    checkSession();
+  </script>
+</body>
+</html>
