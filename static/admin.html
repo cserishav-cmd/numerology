@@ -9,11 +9,12 @@
     :root {
       --bg: #0b0907;
       --card: #15120e;
-      --border: rgba(212, 175, 55, 0.35);
+      --card-2: #1c1712;
+      --border: rgba(212, 175, 55, 0.32);
       --gold: #d4af37;
       --gold-bright: #f5d061;
       --text: #f5f0e7;
-      --muted: #9e9686;
+      --muted: #a39a8a;
       --ok: #34d399;
       --err: #f87171;
     }
@@ -21,33 +22,49 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1f1910 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #211a10 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
     }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 18px 60px; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
     .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+      margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
     }
-    .brand { font-size: 20px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.5px; }
-    .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .brand { font-size: 20px; font-weight: 700; color: var(--gold-bright); letter-spacing: 0.4px; }
+    .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(52, 211, 153, 0.12); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .badge.warn { background: rgba(248, 113, 113, 0.12); color: var(--err); border-color: rgba(248, 113, 113, 0.35); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 9px 15px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.25), rgba(245, 208, 97, 0.12));
+      color: var(--gold-bright); border-color: var(--gold-bright);
+    }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px; margin-bottom: 20px;
+      border-radius: 16px; padding: 22px; margin-bottom: 18px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
     .login-card { max-width: 420px; margin: 80px auto; }
-    h2 { margin: 0 0 16px; font-size: 18px; color: var(--gold-bright); }
-    .group-title {
-      font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px;
-      color: var(--gold); margin: 0 0 14px; font-weight: 700;
-    }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-size: 13px; color: #e2d9c8; margin-bottom: 6px; font-weight: 500; }
-    .key-tag { font-family: monospace; font-size: 11px; color: var(--muted); margin-left: 6px; }
-    input[type="text"], input[type="password"] {
-      width: 100%; padding: 11px 13px; border-radius: 10px;
+    h2 { margin: 0 0 14px; font-size: 18px; color: var(--gold-bright); }
+    .group-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+    .group-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--gold); font-weight: 700; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .field { display: flex; flex-direction: column; }
+    label { font-size: 13px; color: #e2d9c8; margin-bottom: 5px; font-weight: 600; }
+    .key-tag { font-family: monospace; font-size: 11px; color: var(--gold); font-weight: 400; display: block; margin-top: 2px; }
+    .hint { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.4; }
+    input[type="text"], input[type="password"], input[type="number"], input[type="email"] {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid rgba(212, 175, 55, 0.25); background: #0d0b08;
       color: var(--text); font-size: 14px; outline: none;
     }
@@ -59,15 +76,18 @@
     }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-ghost {
-      background: transparent; color: var(--muted); border: 1px solid var(--border);
+      background: transparent; color: #e2d9c8; border: 1px solid var(--border);
       padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px;
     }
+    .btn-ghost:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
     .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .status { font-size: 13px; margin-top: 12px; min-height: 18px; }
+    .status { font-size: 13px; margin-top: 10px; min-height: 18px; }
     .status.ok { color: var(--ok); }
     .status.err { color: var(--err); }
     .hidden { display: none; }
     .check-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #e2d9c8; }
+    .test-mail-box { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border); }
+    .test-mail-box input { max-width: 280px; }
   </style>
 </head>
 <body>
@@ -76,11 +96,11 @@
       <h2>✦ Admin Login</h2>
       <p class="sub" style="margin-bottom:18px;">Sign in to manage Numerology O Fortune environment settings.</p>
       <form id="loginForm">
-        <div class="field">
+        <div class="field" style="margin-bottom:14px;">
           <label for="loginUser">Username</label>
           <input id="loginUser" type="text" autocomplete="username" required />
         </div>
-        <div class="field">
+        <div class="field" style="margin-bottom:16px;">
           <label for="loginPass">Password</label>
           <input id="loginPass" type="password" autocomplete="current-password" required />
         </div>
@@ -92,11 +112,18 @@
     <div id="dashView" class="hidden">
       <div class="topbar">
         <div>
-          <div class="brand">✦ Numerology O Fortune — Admin</div>
-          <div class="sub">Environment &amp; Runtime Configuration (`.env`)</div>
+          <div class="brand">✦ Numerology O Fortune — Admin Control Panel</div>
+          <div class="sub">Manage Pricing, SMTP Email, Razorpay, Gemini AI, Security &amp; `.env`</div>
         </div>
-        <button id="logoutBtn" class="btn-ghost" type="button">Log Out</button>
+        <div class="top-actions">
+          <span id="serviceBadge" class="badge">● Checking...</span>
+          <button id="restartBtn" class="btn-ghost" type="button">↻ Restart Server</button>
+          <button id="restoreBtn" class="btn-ghost" type="button">↺ Restore .env.bak</button>
+          <button id="logoutBtn" class="btn-ghost" type="button">Log Out</button>
+        </div>
       </div>
+
+      <div id="tabsBar" class="tabs"></div>
 
       <form id="envForm">
         <div id="groupsContainer"></div>
@@ -104,9 +131,9 @@
           <div class="actions">
             <label class="check-row" style="margin:0;">
               <input id="restartToggle" type="checkbox" checked />
-              Restart live server (`numerology.service`) after saving
+              Automatically restart live server (`numerology.service`) after saving
             </label>
-            <button id="saveBtn" class="btn" type="submit">Save &amp; Apply Changes</button>
+            <button id="saveBtn" class="btn" type="submit">Save &amp; Apply All Changes</button>
           </div>
           <div id="saveStatus" class="status"></div>
         </div>
@@ -120,16 +147,68 @@
     const loginStatus = document.getElementById("loginStatus");
     const saveStatus = document.getElementById("saveStatus");
     const groupsContainer = document.getElementById("groupsContainer");
+    const tabsBar = document.getElementById("tabsBar");
+    const serviceBadge = document.getElementById("serviceBadge");
+    let activeTab = "All";
 
     async function checkSession() {
       const res = await fetch("/api/admin/me");
       if (res.ok) {
         loginView.classList.add("hidden");
         dashView.classList.remove("hidden");
-        await loadEnv();
+        await Promise.all([loadStatus(), loadEnv()]);
       } else {
         dashView.classList.add("hidden");
         loginView.classList.remove("hidden");
+      }
+    }
+
+    async function loadStatus() {
+      const res = await fetch("/api/admin/status");
+      if (!res.ok) return;
+      const data = await res.json();
+      const st = data.service_status || "unknown";
+      serviceBadge.textContent = `● Server: ${st}`;
+      serviceBadge.className = st === "active" || st === "local-dev" ? "badge" : "badge warn";
+    }
+
+    function renderTabs(groups) {
+      const names = ["All", ...groups];
+      tabsBar.innerHTML = "";
+      for (const name of names) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (activeTab === name ? " active" : "");
+        btn.textContent = name;
+        btn.addEventListener("click", () => {
+          activeTab = name;
+          document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.textContent === name));
+          document.querySelectorAll(".env-group-card").forEach(c => {
+            c.style.display = (name === "All" || c.dataset.group === name) ? "block" : "none";
+          });
+        });
+        tabsBar.appendChild(btn);
+      }
+    }
+
+    function wirePriceAutoSync() {
+      const syncPairs = [
+        ["CHECK_NAME_PRICE_INR", ["CHECK_NAME_PRICE_PAISE", "HARMONIZATION_PRICE_INR", "HARMONIZATION_PRICE_PAISE"]],
+        ["DC_MATRIX_PRICE_INR", ["DC_MATRIX_PRICE_PAISE", "MATRIX_CHART_PRICE_INR", "MATRIX_CHART_PRICE_PAISE"]],
+        ["CHALDEAN_CHART_PRICE_INR", ["CHALDEAN_CHART_PRICE_PAISE"]],
+      ];
+      for (const [inrKey, targets] of syncPairs) {
+        const inrInput = document.querySelector(`input[name="${inrKey}"]`);
+        if (!inrInput) continue;
+        inrInput.addEventListener("input", () => {
+          const val = parseInt(inrInput.value, 10);
+          if (isNaN(val) || val < 0) return;
+          for (const t of targets) {
+            const el = document.querySelector(`input[name="${t}"]`);
+            if (!el) continue;
+            el.value = t.endsWith("_PAISE") ? String(val * 100) : String(val);
+          }
+        });
       }
     }
 
@@ -142,14 +221,25 @@
         if (!grouped[item.group]) grouped[item.group] = [];
         grouped[item.group].push(item);
       }
+      renderTabs(Object.keys(grouped));
       groupsContainer.innerHTML = "";
+
       for (const [group, items] of Object.entries(grouped)) {
         const card = document.createElement("div");
-        card.className = "card";
+        card.className = "card env-group-card";
+        card.dataset.group = group;
+        card.style.display = (activeTab === "All" || activeTab === group) ? "block" : "none";
+
+        const header = document.createElement("div");
+        header.className = "group-header";
         const title = document.createElement("div");
         title.className = "group-title";
         title.textContent = group;
-        card.appendChild(title);
+        header.appendChild(title);
+        card.appendChild(header);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
 
         for (const item of items) {
           const field = document.createElement("div");
@@ -162,19 +252,63 @@
           lbl.appendChild(tag);
 
           const inp = document.createElement("input");
-          inp.type = item.secret ? "password" : "text";
+          inp.type = item.secret ? "password" : (item.type === "number" ? "number" : "text");
           inp.name = item.key;
           inp.dataset.secret = item.secret ? "1" : "0";
           if (item.secret) {
-            inp.placeholder = item.is_set ? `Configured (${item.value}) — leave blank to keep` : "Not set";
+            inp.placeholder = item.is_set ? `Configured (${item.value}) — leave blank to keep` : "Not configured";
           } else {
             inp.value = item.value || "";
           }
           field.appendChild(lbl);
           field.appendChild(inp);
-          card.appendChild(field);
+
+          if (item.hint) {
+            const hint = document.createElement("div");
+            hint.className = "hint";
+            hint.textContent = item.hint;
+            field.appendChild(hint);
+          }
+          grid.appendChild(field);
+        }
+        card.appendChild(grid);
+
+        if (group === "Email / SMTP") {
+          const mailBox = document.createElement("div");
+          mailBox.className = "test-mail-box";
+          mailBox.innerHTML = `
+            <input id="testEmailInput" type="email" placeholder="Enter email to test SMTP..." />
+            <button id="testEmailBtn" type="button" class="btn-ghost">✉ Send Test Email</button>
+            <span id="testEmailStatus" class="status" style="margin:0;"></span>
+          `;
+          card.appendChild(mailBox);
         }
         groupsContainer.appendChild(card);
+      }
+
+      wirePriceAutoSync();
+
+      const testBtn = document.getElementById("testEmailBtn");
+      if (testBtn) {
+        testBtn.addEventListener("click", async () => {
+          const toEmail = document.getElementById("testEmailInput").value.trim();
+          const st = document.getElementById("testEmailStatus");
+          if (!toEmail || !toEmail.includes("@")) {
+            st.textContent = "Enter a valid email address.";
+            st.className = "status err";
+            return;
+          }
+          st.textContent = "Sending...";
+          st.className = "status";
+          const r = await fetch("/api/admin/test-email", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ to_email: toEmail }),
+          });
+          const j = await r.json().catch(() => ({}));
+          st.textContent = r.ok ? "✓ " + j.message : (j.detail || "SMTP test failed.");
+          st.className = r.ok ? "status ok" : "status err";
+        });
       }
     }
 
@@ -205,6 +339,25 @@
       await checkSession();
     });
 
+    document.getElementById("restartBtn").addEventListener("click", async () => {
+      saveStatus.textContent = "Restarting server...";
+      saveStatus.className = "status";
+      const res = await fetch("/api/admin/restart", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      saveStatus.textContent = data.message || "Restart requested.";
+      saveStatus.className = res.ok ? "status ok" : "status err";
+      await loadStatus();
+    });
+
+    document.getElementById("restoreBtn").addEventListener("click", async () => {
+      if (!confirm("Restore previous .env.bak and restart the server?")) return;
+      const res = await fetch("/api/admin/restore-backup", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      saveStatus.textContent = res.ok ? "✓ " + data.message : (data.detail || "Restore failed.");
+      saveStatus.className = res.ok ? "status ok" : "status err";
+      if (res.ok) await Promise.all([loadStatus(), loadEnv()]);
+    });
+
     document.getElementById("envForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const saveBtn = document.getElementById("saveBtn");
@@ -213,6 +366,7 @@
       saveStatus.className = "status";
       const values = {};
       groupsContainer.querySelectorAll("input").forEach((inp) => {
+        if (!inp.name) return;
         if (inp.dataset.secret === "1" && !inp.value.trim()) return;
         values[inp.name] = inp.value.trim();
       });
@@ -229,7 +383,7 @@
         const data = await res.json();
         saveStatus.textContent = "✓ " + data.message;
         saveStatus.className = "status ok";
-        await loadEnv();
+        await Promise.all([loadStatus(), loadEnv()]);
       } else {
         const err = await res.json().catch(() => ({}));
         saveStatus.textContent = err.detail || "Failed to save.";
